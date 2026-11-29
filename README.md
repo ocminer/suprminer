@@ -3,6 +3,19 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
+## Suprminer v1.9.66 · faster Neptune (NPT) on NVIDIA
+
+Neptune Cash is up to 31.4% faster on NVIDIA. Against v1.9.64 on the same card and job, at the same power limit, we measured +27.7% on the RTX 5090, +30.4% on the RTX 5080, +31.4% on the RTX 5070 Ti and +19.8–19.9% on two RTX 3070s. NVIDIA Ampere and newer are supported. Neptune now has the same protection as our other modern kernels, and the download is smaller.
+
+| GPU | Power limit | NPT v1.9.64 (MH/s) | NPT v1.9.66 (MH/s) | Change |
+|---|---|---|---|---|
+| RTX 5090 | 600 W | 441.59 | 563.88 | +27.7% |
+| RTX 5080 | 400 W | 234.98 | 306.50 | +30.4% |
+| RTX 5070 Ti | 350 W | 190.62 | 250.54 | +31.4% |
+| RTX 3070 | 250 W | 82.46 | 98.81 | +19.8% |
+
+Other cards run the same NEB and other-algorithm code as v1.9.64. [Before-and-after measurements](docs/benchmarks/npt-1.9.66.md)
+
 ## Suprminer v1.9.64 · faster NEB TESS starts on NVIDIA
 
 On Linux, the RTX PRO 6000 Blackwell Server Edition and RTX 4070 Ti SUPER do more work at the start of TESS blocks. The RTX 5070 Ti reached its faster TESS rate in both starting states tested. Figures compare the new default with the v1.9.63 setting on the same cards.

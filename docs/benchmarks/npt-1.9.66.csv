@@ -1,0 +1,6 @@
+gpu,power_limit_w,npt_unit,npt_v1_9_64,npt_v1_9_66,npt_change_percent
+RTX 5090,600,MH/s,441.59,563.88,27.69
+RTX 5080,400,MH/s,234.983,306.497,30.43
+RTX 5070 Ti,350,MH/s,190.621,250.535,31.43
+RTX 3070,250,MH/s,82.464,98.807,19.82
+RTX 3070 (second card),250,MH/s,83.130,99.705,19.94
