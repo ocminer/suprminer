@@ -1,6 +1,6 @@
 # NEB OpenCL in Suprminer 1.9.45
 
-The v1.9.63 setup guide covers AMD installation. [NEB setup](NEB_RELEASE_GUIDE.md) · [Current benchmarks](benchmarks/neb-1.9.63-fleet.md)
+The v1.9.64 setup guide covers AMD installation. [NEB setup](NEB_RELEASE_GUIDE.md) · [v1.9.64 NVIDIA benchmarks](benchmarks/neb-1.9.64-fleet.md) · [NVIDIA and AMD benchmarks](benchmarks/neb-1.9.61-fleet.md)
 
 The following installation notes and measurements describe v1.9.45.
 

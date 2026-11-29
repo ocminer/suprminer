@@ -3,6 +3,20 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
+## Suprminer v1.9.64 · faster NEB TESS starts on NVIDIA
+
+On Linux, the RTX PRO 6000 Blackwell Server Edition and RTX 4070 Ti SUPER do more work at the start of TESS blocks. Both cards gain TESS work across the measured rotation and do less Kepler work. The RTX 5070 Ti reaches its faster TESS rate more consistently. Figures compare the new default with the v1.9.63 setting on the same cards.
+
+| GPU and test | Kepler work | TESS work | Combined result |
+|---|---:|---:|---|
+| RTX PRO 6000 Blackwell Server Edition, 8 cards, 44 live blocks | −0.8% | +3.3% | About +1.5% expected blocks, weighted by difficulty |
+| RTX 4070 Ti SUPER, 285 W, 8 replayed pairs | −28.07% | +40.92% | +31.31% work across the pairs |
+| RTX 5070 Ti, 350 W, replayed pair | +0.4% over 45 s | +2.7% in the first 15 s when v1.9.63 started more slowly | Earlier fast starts held their rate |
+
+Four PRO 6000s ran each setting and the groups swapped halfway through. The 4070 Ti SUPER ran eight recorded pairs at 15 seconds each for Kepler and TESS. Including the initial cold TESS block, it gained 29.30% across the full replay. All 27,740 shares on that card verified. [Before-and-after measurements](docs/benchmarks/neb-1.9.64-fleet.md)
+
+To try the new setting on another NVIDIA card, use `NEB_LAB_TESS_PREVIEW=1`.
+
 ## Suprminer v1.9.63 · faster NEB Kepler on RTX 50 cards and the RTX 3070
 
 **NEB.** Kepler is faster on RTX 5090, RTX 5080, RTX 5070 Ti and RTX 3070. TESS stays level. Recorded pool
@@ -26,9 +40,8 @@ runs, as in v1.9.62. The figures are from Linux.
 
 ## Suprminer v1.9.62 · faster NEB block starts on RTX 50 cards, faster PRL on the RTX 5090
 
-**NEB.** On Linux, RTX 5090, RTX 5080 and RTX 5070 Ti now prepare an announced TESS model during the
-preceding Kepler block and start the TESS block with it. RTX 5080 and RTX 5070 Ti also keep their fast
-Kepler path after a TESS block. Eight recorded pool blocks (12352 to 12359) were replayed with their
+**NEB.** On Linux, RTX 5090, RTX 5080 and RTX 5070 Ti do more work in the opening seconds of TESS.
+RTX 5080 and RTX 5070 Ti also recover Kepler performance on the next block. Eight recorded pool blocks (12352 to 12359) were replayed with their
 original announcement times; shares were counted at a fixed difficulty and each one was verified on the CPU.
 
 | GPU | Power limit | First 5 s of three new TESS models (shares) | TESS work (Ghash) | Kepler work (Ghash) | All shares, Kepler + TESS |
@@ -38,8 +51,7 @@ original announcement times; shares were counted at a fixed difficulty and each 
 | RTX 5070 Ti | 350 W | 300 → 796 (+165.3%) | 200.5 → 255.6 (+27.5%) | 23.90 → 26.23 (+9.7%) | 3,281 → 4,161 (+26.8%) |
 
 Left of each arrow is v1.9.61, right is v1.9.62. Hashrate varies with the block; [per-block figures](docs/benchmarks/neb-1.9.62-fleet.md).
-Other cards run the same NEB code as v1.9.61. `--disable-neb-tess-predictions` turns the advance
-preparation of TESS models off.
+Other cards run the same NEB code as v1.9.61. `--disable-neb-tess-predictions` turns off the faster TESS start.
 The Windows build keeps the v1.9.61 NEB behaviour on these cards, apart from one RTX 5080 change that has not been measured on Windows.
 
 **PRL (old scheme).** A larger tile in the RTX 5090 kernel: same-card A/B/B/A on the pool at 600 W,
