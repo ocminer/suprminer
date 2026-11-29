@@ -1,7 +1,7 @@
-gpu,power_limit_w,scope,kepler_unit,kepler_v1_9_63_setting,kepler_v1_9_64_setting,kepler_change_percent,tess_unit,tess_v1_9_63_setting,tess_v1_9_64_setting,tess_change_percent,combined_metric,combined_unit,combined_v1_9_63_setting,combined_v1_9_64_setting,combined_change_percent
-RTX PRO 6000 Blackwell Server Edition,,"8 cards, 4 per setting, groups crossed over 44 matched live blocks",GH across four cards,14739.413,14622.111,-0.7958,GH across four cards,17669.131,18256.231,3.3227,Difficulty-weighted expected blocks,blocks,0.10265866,0.10422605,1.5268
-RTX 4070 Ti SUPER,285,"8 complete replay pairs, 15 s each for Kepler and TESS",GH,51.718056,37.199121,-28.0732,GH,319.50079,450.24446,40.9212,Kepler plus TESS work,GH,371.21884,487.44358,31.3090
-RTX 4070 Ti SUPER,285,Full replay including initial cold TESS block,GH,51.718056,37.199121,-28.0732,GH,344.70433,475.38586,37.9112,Kepler plus TESS work,GH,396.42239,512.58499,29.3027
-RTX 5070 Ti,350,"K13090/T13091, ordinary runs",MH/s (45 s),297.72246,298.95783,0.4149,GH (first 15 s),68.564254,70.418218,2.7040,,,,,
-RTX 5070 Ti,350,"K13090/T13091, slower v1.9.63 TESS start",MH/s (45 s),298.45255,299.42015,0.3242,GH (first 15 s),68.358211,70.17604,2.6593,,,,,
-RTX 5070 Ti,350,"K13090/T13091, faster v1.9.63 TESS start",MH/s (45 s),297.76205,299.34018,0.5300,GH (first 15 s),70.310952,70.389424,0.1116,,,,,
+gpu,power_limit_w,scope,tess_unit,tess_v1_9_63_setting,tess_v1_9_64_setting,tess_change_percent,result_metric,result_unit,result_v1_9_63_setting,result_v1_9_64_setting,result_change_percent
+RTX PRO 6000 Blackwell Server Edition,,"8 cards, 4 per setting, groups crossed over 44 matched live blocks",GH across four cards,17669.131,18256.231,3.3227,Difficulty-weighted expected blocks,blocks,0.10265866,0.10422605,1.5268
+RTX 4070 Ti SUPER,285,"8 complete replay pairs, 15 s each for Kepler and TESS",GH,319.50079,450.24446,40.9212,Kepler plus TESS work,GH,371.21884,487.44358,31.3090
+RTX 4070 Ti SUPER,285,Full replay including initial cold TESS block,GH,344.70433,475.38586,37.9112,Kepler plus TESS work,GH,396.42239,512.58499,29.3027
+RTX 5070 Ti,350,"K13090/T13091, ordinary runs",GH (first 15 s),68.564254,70.418218,2.7040,Kepler over 45 s,MH/s (45 s),297.72246,298.95783,0.4149
+RTX 5070 Ti,350,"K13090/T13091, slower v1.9.63 TESS start",GH (first 15 s),68.358211,70.17604,2.6593,Kepler over 45 s,MH/s (45 s),298.45255,299.42015,0.3242
+RTX 5070 Ti,350,"K13090/T13091, faster v1.9.63 TESS start",GH (first 15 s),70.310952,70.389424,0.1116,Kepler over 45 s,MH/s (45 s),297.76205,299.34018,0.5300

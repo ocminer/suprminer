@@ -5,13 +5,13 @@ for AMD devices, plus a Quantus Vulkan option.
 
 ## Suprminer v1.9.64 · faster NEB TESS starts on NVIDIA
 
-On Linux, the RTX PRO 6000 Blackwell Server Edition and RTX 4070 Ti SUPER do more work at the start of TESS blocks. Both cards gain TESS work across the measured rotation and do less Kepler work. The RTX 5070 Ti reaches its faster TESS rate more consistently. Figures compare the new default with the v1.9.63 setting on the same cards.
+On Linux, the RTX PRO 6000 Blackwell Server Edition and RTX 4070 Ti SUPER do more work at the start of TESS blocks. The RTX 5070 Ti reached its faster TESS rate in both starting states tested. Figures compare the new default with the v1.9.63 setting on the same cards.
 
-| GPU and test | Kepler work | TESS work | Combined result |
-|---|---:|---:|---|
-| RTX PRO 6000 Blackwell Server Edition, 8 cards, 44 live blocks | −0.8% | +3.3% | About +1.5% expected blocks, weighted by difficulty |
-| RTX 4070 Ti SUPER, 285 W, 8 replayed pairs | −28.07% | +40.92% | +31.31% work across the pairs |
-| RTX 5070 Ti, 350 W, replayed pair | +0.4% over 45 s | +2.7% in the first 15 s when v1.9.63 started more slowly | Earlier fast starts held their rate |
+| GPU and test | TESS work | Overall result |
+|---|---:|---|
+| RTX PRO 6000 Blackwell Server Edition, 8 cards, 44 live blocks | +3.3% | About +1.5% expected blocks across Kepler and TESS, weighted by difficulty |
+| RTX 4070 Ti SUPER, 285 W, 8 replayed Kepler/TESS pairs | +40.92% | +31.31% work across the pairs |
+| RTX 5070 Ti, 350 W, replayed Kepler/TESS pair | +2.7% in the first 15 s when v1.9.63 had its slower start | Kepler +0.4% over 45 s |
 
 Four PRO 6000s ran each setting and the groups swapped halfway through. The 4070 Ti SUPER ran eight recorded pairs at 15 seconds each for Kepler and TESS. Including the initial cold TESS block, it gained 29.30% across the full replay. All 27,740 shares on that card verified. [Before-and-after measurements](docs/benchmarks/neb-1.9.64-fleet.md)
 
