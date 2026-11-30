@@ -1,0 +1,8 @@
+algorithm,gpu,power_limit_w,control,unit,prl_before,prl_after,change_pct,conditions
+PRL FP8,RTX 5090,600,v1.9.68,TH/s,356.40,361.30,1.38,A/B/A bracketed on the same card on the public PRL V4 pool at stock clocks; 0 rejected
+PRL FP8,RTX 5080,400,v1.9.68,TH/s,196.00,198.30,1.17,A/B/A bracketed on the same card on the public PRL V4 pool at stock clocks; 0 rejected
+PRL FP8,RTX 5070 Ti,350,v1.9.68,TH/s,174.65,179.00,2.49,A/B/A bracketed on the same card on the public PRL V4 pool at stock clocks; 0 rejected
+PRL FP8,RTX PRO 6000 Blackwell,600,v1.9.68,TH/s,389.60,394.70,1.31,A/B/A bracketed on the same card on the public PRL V4 pool at stock clocks; 0 rejected
+PRL FP8,RTX PRO 6000 Blackwell,400,v1.9.69 efficiency point,TH/W,,0.852,,Efficiency at a 400 W power limit
+PRL FP8,RTX PRO 6000 Blackwell,525,v1.9.69 efficiency point,TH/W,,0.721,,Efficiency at a 525 W power limit
+PRL FP8,RTX PRO 6000 Blackwell,600,v1.9.69 efficiency point,TH/W,,0.655,,Efficiency at a 600 W power limit

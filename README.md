@@ -3,6 +3,10 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
+## Suprminer v1.9.69 · Faster PRL FP8 and lower host memory
+
+PRL FP8 (PearlHash) is faster on every Blackwell card: a new K=1024 search gained 1.38% on the RTX 5090, 1.17% on the RTX 5080, 2.49% on the RTX 5070 Ti and 1.31% on the RTX PRO 6000 Blackwell, A/B/A bracketed on the public PRL pool at stock clocks with 0 rejected. Each mining worker also uses about 2 GiB less system memory, so eight workers fit under 4 GB of RAM. The PRL FP8 kernel stays encrypted. [PRL FP8 measurements](docs/benchmarks/suprminer-1.9.69.md) · [Downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.69)
+
 ## Suprminer v1.9.68 · Faster NEB and Quantus
 
 The Radeon RX 9070 XT reached 200.3 MH/s on Quantus, up 24.8% from 160.5 MH/s with v1.9.66 in two 50-second Linux pool runs. On four matched NEB Kepler blocks, the RTX 5090 gained 4.35% and the RTX 5070 Ti gained 4.55% against v1.9.64. [Kepler, TESS and Quantus measurements](docs/benchmarks/suprminer-1.9.68.md) · [Downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.68)
