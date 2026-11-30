@@ -3,6 +3,10 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
+## Suprminer v1.9.68 · Faster NEB and Quantus
+
+The Radeon RX 9070 XT reached 200.3 MH/s on Quantus, up 24.8% from 160.5 MH/s with v1.9.66 in two 50-second Linux pool runs. On four matched NEB Kepler blocks, the RTX 5090 gained 4.35% and the RTX 5070 Ti gained 4.55% against v1.9.64. [Kepler, TESS and Quantus measurements](docs/benchmarks/suprminer-1.9.68.md) · [Downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.68)
+
 ## Suprminer v1.9.66 · faster Neptune (NPT) on NVIDIA
 
 Neptune Cash is up to 31.4% faster on NVIDIA. Against v1.9.64 on the same card and job, at the same power limit, we measured +27.7% on the RTX 5090, +30.4% on the RTX 5080, +31.4% on the RTX 5070 Ti and +19.8–19.9% on two RTX 3070s. NVIDIA Ampere and newer are supported. Neptune now has the same protection as our other modern kernels, and the download is smaller.

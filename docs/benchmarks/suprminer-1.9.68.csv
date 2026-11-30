@@ -1,0 +1,10 @@
+algorithm,gpu,power_limit_w,control,unit,kepler_before,kepler_after,tess_before,tess_after,quantus_before,quantus_after,conditions
+NEB,RTX 5090,600,v1.9.64,MH/s,784.49,818.65,10743.79,10772.28,,,Four matched block pairs on Linux at 15 s per model family
+NEB,RTX 5070 Ti,350,v1.9.64,MH/s,272.91,285.34,4931.37,4928.58,,,Four matched block pairs on Linux at 15 s per model family
+NEB,RTX 5080,400,v1.9.64,MH/s,356.71,355.45,5926.50,5903.55,,,Four matched block pairs on Linux at 15 s per model family
+NEB,RTX 3070 A,250,v1.9.64,MH/s,179.81,179.62,1487.27,1485.39,,,Four matched block pairs on Linux at 15 s per model family
+NEB,RTX 3070 B,250,v1.9.64,MH/s,182.69,183.78,1504.96,1507.72,,,Four matched block pairs on Linux at 15 s per model family
+NEB,RTX 5070 Ti,350,v1.9.64,MH/s,,,4321.87,4514.82,,,One separate 58.75 s TESS visit at height 15667
+Quantus,RX 9070 XT,,v1.9.66,MH/s,,,,,160.5,200.3,50 s per miner on the same Linux card and pool
+Quantus,RTX 3070,240,paired development control,MH/s,,,,,271.88,276.79,Four matched 24 s normal-miner runs at 262144 nonces per batch
+Quantus,RTX 5070 Ti,350,paired development control,MH/s,,,,,599.22,614.82,Four matched 24 s normal-miner runs at 262144 nonces per batch

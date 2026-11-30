@@ -1,9 +1,13 @@
-# Mine Quantus with Suprminer 1.9.64
+# Mine Quantus with Suprminer 1.9.68
 
 Mine Quantus on Suprnova with NVIDIA or AMD GPUs. Use a Quantus wallet address and a
 worker name of your choice. The algorithm setting is `quantus` (Poseidon2 Goldilocks).
 
-[Download Suprminer 1.9.64](https://github.com/ocminer/suprminer/releases/tag/v1.9.64)
+[Download Suprminer 1.9.68](https://github.com/ocminer/suprminer/releases/tag/v1.9.68)
+
+On Linux, the RX 9070 XT gained 24.8% against v1.9.66. Matched short-batch tests on the RTX 3070 and RTX 5070 Ti also showed gains. [GPU measurements and test conditions](benchmarks/suprminer-1.9.68.md)
+
+The RX 7900 XTX and RX 9070 XT passed the startup self-test on AMD OpenCL 3581.0. With OpenCL 3649.0, the RX 7600 XT and Instinct MI50 stop at the Quantus startup self-test on both v1.9.66 and v1.9.68.
 
 ## Linux
 
@@ -56,15 +60,15 @@ extra configuration.
 
 | Platform | Installation URL |
 | --- | --- |
-| Ubuntu 20.04 | [Installation URL](https://github.com/ocminer/suprminer/releases/download/v1.9.64/suprminer-neptune-1.9.64_u2004.tar.gz) |
-| Ubuntu 22.04 | [Installation URL](https://github.com/ocminer/suprminer/releases/download/v1.9.64/suprminer-neptune-1.9.64_u2204.tar.gz) |
+| Ubuntu 20.04 | [Installation URL](https://github.com/ocminer/suprminer/releases/download/v1.9.68/suprminer-neptune-1.9.68_u2004.tar.gz) |
+| Ubuntu 22.04 | [Installation URL](https://github.com/ocminer/suprminer/releases/download/v1.9.68/suprminer-neptune-1.9.68_u2204.tar.gz) |
 
 For TLS, change the pool URL to `stratum+ssl://quantus.suprnova.cc:7074`.
 
 ## mmPOS
 
 Add an external miner using the
-[mmpOS package](https://github.com/ocminer/suprminer/releases/download/v1.9.64/suprminer-neptune-mmpos_1.9.64.tar.gz).
+[mmpOS package](https://github.com/ocminer/suprminer/releases/download/v1.9.68/suprminer-neptune-mmpos_1.9.68.tar.gz).
 It holds the NVIDIA and the AMD (OpenCL) build; without an NVIDIA card the AMD build starts, and `--opencl`
 among the arguments selects it for GTX 10 series cards.
 
@@ -76,7 +80,7 @@ Set algorithm `quantus`, pool `stratum+tcp://quantus.suprnova.cc:7071`, user
 
 Use `ocminersupr/suprminer-base` on a host with an NVIDIA GPU, a working NVIDIA
 driver, and the NVIDIA Container Toolkit. The examples below pin the
-`1.9.64` image so a container restart does not unexpectedly change miner versions.
+`1.9.68` image so a container restart does not unexpectedly change miner versions.
 
 ### Start mining on Suprnova
 
@@ -100,7 +104,7 @@ docker run -d \
   --gpus all \
   --restart unless-stopped \
   --env-file quantus.env \
-  ocminersupr/suprminer-base:1.9.64
+  ocminersupr/suprminer-base:1.9.68
 ```
 
 The miner connects with `YOUR_QUANTUS_WALLET_ADDRESS.octa-rig-01`. Put the address
@@ -117,7 +121,7 @@ POOL_URL=stratum+ssl://quantus.suprnova.cc:7074
 
 ### Octa.Space and other container hosting panels
 
-Select `ocminersupr/suprminer-base:1.9.64` as the container image and allocate the
+Select `ocminersupr/suprminer-base:1.9.68` as the container image and allocate the
 NVIDIA GPU or GPUs to the container. Enter each row below as a separate environment
 variable. Enter the value directly, without a shell `-e` prefix or surrounding
 quotes.
@@ -215,7 +219,7 @@ Select **CUSTOM** and enter the SMOS ZIP URL first in Miner OPTIONS,
 followed by the miner arguments:
 
 ```text
-https://github.com/ocminer/suprminer/releases/download/v1.9.64/suprminer-neptune-1.9.64-smos.zip -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_ADDRESS.rig01 -p x
+https://github.com/ocminer/suprminer/releases/download/v1.9.68/suprminer-neptune-1.9.68-smos.zip -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_ADDRESS.rig01 -p x
 ```
 
 The ZIP contains a versioned directory with the executable `miner` (NVIDIA) and
