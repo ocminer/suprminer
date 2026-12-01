@@ -3,6 +3,34 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
+## GPU dual-mining — two algorithms in one process
+
+Mine a second GPU algorithm alongside the first from a single process. The **primary** algorithm
+uses `-a/-o/-u/-p`; the **secondary** uses the doubled flags `-aa/-oo/-uu/-pp` (long forms
+`--algo2 / --pool2 / --wallet2 / --pass2`). Each algorithm connects to its **own pool** and submits
+its **own shares** independently. The secondary can be NEB, PRL, old PRL, or Quantus.
+
+**Example — NEB as the primary algorithm, Quantus as the secondary:**
+
+```
+suprminer-neptune \
+  -a  neb     -o  stratum+tcp://neb.suprnova.cc:7804      -u  neb1qexamplenebwalletaddr00000000000000000000000.rig1  -p  x \
+  -aa quantus -oo stratum+tcp://quantus.suprnova.cc:7071  -uu qzexamplequantuswalletaddr11111111111111111.rig1       -pp x
+```
+
+How to read it:
+
+| Primary (NEB) | Secondary (Quantus) | Meaning |
+|---|---|---|
+| `-a neb` | `-aa quantus` | which algorithm |
+| `-o  stratum+tcp://neb.suprnova.cc:7804` | `-oo stratum+tcp://quantus.suprnova.cc:7071` | which pool |
+| `-u  neb1qexample….rig1` | `-uu qzexample….rig1` | your payout address + worker name |
+| `-p  x` | `-pp x` | pool password (usually `x`) |
+
+Replace the two example wallets with your own NEB and Quantus addresses, and give each rig a distinct
+worker name (the part after the `.`). The example pools are Suprnova's own: NEB `neb.suprnova.cc:7804`
+and Quantus `quantus.suprnova.cc:7071`.
+
 ## Suprminer v1.9.69 · Faster PRL FP8 and lower host memory
 
 PRL FP8 (PearlHash) is faster on every Blackwell card: a new K=1024 search gained 1.38% on the RTX 5090, 1.17% on the RTX 5080, 2.49% on the RTX 5070 Ti and 1.31% on the RTX PRO 6000 Blackwell, A/B/A bracketed on the public PRL pool at stock clocks with 0 rejected. Each mining worker also uses about 2 GiB less system memory, so eight workers fit under 4 GB of RAM. The PRL FP8 kernel stays encrypted. [PRL FP8 measurements](docs/benchmarks/suprminer-1.9.69.md) · [Downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.69)
