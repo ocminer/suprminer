@@ -3,6 +3,74 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
+## New in v1.9.73 · PRL the whole time, NEB only on the TESS blocks: `--prl-neb-tess-autoswitch`
+
+NEB alternates between Kepler blocks and TESS blocks. With `--prl-neb-tess-autoswitch` one card mines **PRL during
+every Kepler block** and gives its **whole power to NEB for every TESS block**. NEB never mines a Kepler block in
+this mode. Both pools stay connected and the card changes side by itself.
+
+```
+suprminer-neptune \
+  -a  neb    -o  stratum+tcp://neb.suprnova.cc:7804   -u  <YOUR_NEB_ADDRESS>.rig1   -p  x \
+  -aa prlold -oo stratum+tcp://prl.suprnova.cc:3373   -uu <YOUR_PRL_ADDRESS>.rig1   -pp x \
+  --prl-neb-tess-autoswitch
+```
+
+What the miner does with this switch:
+
+- A TESS job arrives: PRL leaves the card in **0 to 2 ms** and the first NEB batch runs **11 to 15 ms** after the job.
+- The Kepler job arrives: the card goes straight back to PRL.
+- While PRL mines, NEB prepares the model of the next TESS block, so the TESS block starts at full speed.
+- PRL sizes itself so that NEB's TESS table fits beside it, on 16 GB and 8 GB cards too
+  (`--dual-neb-vram-mb` sets the memory left to NEB, default 10500 MiB).
+- Both PRL schemes work (`-aa prlold`, `-aa prl`), on one card or on a whole mixed rig in one process.
+- Without the switch, `-a` / `-aa` mines both coins at the same time, as before. For PRL + NEB use the switch.
+
+**Measured live on the pools with the switch** (stock clocks, Linux, each card's power limit as listed):
+
+| GPU | Power limit | PRL during Kepler blocks | NEB during TESS blocks |
+|---|---:|---:|---:|
+| RTX 5090 | 600 W | 404 TH/s | 11.3 to 12.3 GH/s |
+| RTX 5080 | 400 W | 223 TH/s | 6.3 to 7.2 GH/s |
+| RTX 5080 | 360 W | 215 TH/s | 6.6 to 7.0 GH/s |
+| RTX 5070 Ti | 350 W | 184 TH/s | 5.3 to 5.4 GH/s |
+| RTX 3070 | 240 W | 72 TH/s | 1.8 to 2.1 GH/s |
+
+The TESS rate depends on the model of the block. One process on an RTX 5080 and an RTX 3070 together ran 15 minutes
+with 46 PRL and 40 NEB shares accepted and none rejected.
+
+**A power limit per coin.** PRL has the card most of the time, the TESS blocks are short. `--dual-prl-power <W>` sets a
+board power limit while PRL mines and returns to the card's own limit (or `--dual-neb-power <W>`) for the TESS blocks.
+It needs the right to set power limits (run as root).
+
+| GPU | Options | PRL during Kepler blocks | NEB during TESS blocks |
+|---|---|---:|---:|
+| RTX 5080 (card limit 400 W) | `--dual-prl-power 280` | 202 TH/s at 280 W | 6.7 GH/s at 393 W |
+| RTX 5090 (card limit 600 W) | `--dual-prl-power 450` | 348 TH/s at 452 W | 11.4 to 12.3 GH/s |
+
+**Rates per power limit**, to choose your own setting (PRL on the pool; NEB TESS model of block 21,365 replayed, every
+share checked):
+
+| GPU | Limit | PRL | NEB TESS |
+|---|---:|---:|---:|
+| RTX 5080 | 400 W | 228.7 TH/s | 7.33 GH/s |
+| RTX 5080 | 360 W | 220.9 TH/s | 7.07 GH/s |
+| RTX 5080 | 320 W | 213.1 TH/s | 6.81 GH/s |
+| RTX 5080 | 280 W | 205.0 TH/s | 6.45 GH/s |
+| RTX 5080 | 250 W | 198.2 TH/s | 6.17 GH/s |
+| RTX 5070 Ti | 350 W | 188.4 TH/s | 5.49 GH/s |
+| RTX 5070 Ti | 300 W | 185.3 TH/s | 5.36 GH/s |
+| RTX 5070 Ti | 270 W | 178.3 TH/s | 5.67 GH/s |
+| RTX 5070 Ti | 250 W | 174.5 TH/s | 5.51 GH/s |
+| RTX 3070 | 240 W | 76.3 TH/s | 2.02 GH/s |
+| RTX 3070 | 200 W | 72.2 TH/s | 1.91 GH/s |
+| RTX 3070 | 180 W | 69.3 TH/s | 1.83 GH/s |
+| RTX 3070 | 160 W | 65.6 TH/s | 1.74 GH/s |
+
+Also in v1.9.73 for NEB alone: RTX 5070 Ti Kepler +0.4 % on two recorded models (490.3 to 492.4 MH/s and 484.2 to
+486.5 MH/s); RTX 3070 TESS +3.7 % to +5.8 % on the recorded model of block 21,365.
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.73)
+
 ## GPU dual-mining — two algorithms in one process
 
 Mine a second GPU algorithm alongside the first from a single process. The **primary** algorithm
