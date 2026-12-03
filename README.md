@@ -8,7 +8,7 @@ for AMD devices, plus a Quantus Vulkan option.
 Mine a second GPU algorithm alongside the first from a single process. The **primary** algorithm
 uses `-a/-o/-u/-p`; the **secondary** uses the doubled flags `-aa/-oo/-uu/-pp` (long forms
 `--algo2 / --pool2 / --wallet2 / --pass2`). Each algorithm connects to its **own pool** and submits
-its **own shares** independently. The secondary can be NEB, PRL, old PRL, or Quantus.
+its **own shares** independently. Either side can be NEB, PRL, old PRL, Quantus, or MCA (MercaHash V2).
 
 **Example — NEB as the primary algorithm, Quantus as the secondary:**
 
@@ -30,6 +30,45 @@ How to read it:
 Replace the two example wallets with your own NEB and Quantus addresses, and give each rig a distinct
 worker name (the part after the `.`). The example pools are Suprnova's own: NEB `neb.suprnova.cc:7804`
 and Quantus `quantus.suprnova.cc:7071`.
+
+## Suprminer v1.9.72 · MCA faster on NVIDIA, MCA in GPU dual mining
+
+MCA (MercaHash V2, `-a mca`) gained 98% to 209% across the NVIDIA cards below. Linux benchmarks
+(`--mca-test`), kH/s per card at stock clocks, MCA mining on its own:
+
+| GPU | v1.9.71 (kH/s) | v1.9.72 (kH/s) | Gain |
+|---|---:|---:|---:|
+| RTX 5090 32 GB | 16.49 | **37.2** | +125% |
+| RTX 5080 16 GB | 9.14 | **20.1** | +120% |
+| RTX 5070 Ti 16 GB | 8.66 | **19.2** | +122% |
+| RTX 3070 8 GB | 3.71 | **8.48** | +128% |
+| RTX PRO 6000 Blackwell Server Edition 96 GB | 19.35 | **38.4** | +98% |
+| A100 SXM4 80 GB | 10.55 | **32.6** | +209% |
+| H100 80 GB | 17.74 | **44.2** | +149% |
+
+The RTX 5080, RTX 5070 Ti and RTX 3070 used the Linux release binary. The RTX 5090 and RTX PRO 6000 used release candidates. A100 and H100 results come from development builds. AMD (OpenCL) rates are unchanged from v1.9.71.
+The miner picks the right mode for each card by itself; no options are needed.
+
+Single mining is used as before:
+
+```
+suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_ADDRESS.rig -p x
+```
+
+**New: MCA in GPU dual mining** (NVIDIA CUDA). Pair MCA with PRL, NEB or Quantus in either order;
+each coin uses its own pool and payout address. In a pair MCA uses 50% of the free GPU memory
+by default; change the share with `--dual-mca-vram PERCENT` (10 to 90).
+
+```
+suprminer-neptune \
+  -a  mca -o  stratum+tcp://mca.suprnova.cc:8494 -u  YOUR_MCA_ADDRESS.rig -p  x \
+  -aa prl -oo stratum+tcp://prl.suprnova.cc:3373 -uu YOUR_PRL_ADDRESS.rig -pp x
+```
+
+On one 16 GB RTX 5070 Ti, the pools accepted all 11 MCA shares and all 25 PRL shares in a three-minute Linux test.
+
+The Windows build keeps its MCA pool connection during quiet periods.
+[Download v1.9.72](https://github.com/ocminer/suprminer/releases/tag/v1.9.72) · [MCA pool](https://mca.suprnova.cc) · [Discord](https://discord.gg/29RHZwvVPN)
 
 ## Suprminer v1.9.69 · Faster PRL FP8 and lower host memory
 
@@ -401,13 +440,13 @@ because the model changed; rates of different days cannot be compared.
 [Download 1.9.53](https://github.com/ocminer/suprminer/releases/tag/v1.9.53) ·
 [NEB setup](docs/NEB_RELEASE_GUIDE.md) · [NEB pool](https://neb.suprnova.cc/)
 
-### Suprminer 1.9.52 — ccminer-style API and faster TESS startup
+### Suprminer 1.9.52 — miner statistics API and faster TESS startup
 
 **NEB 1.0.1 mainnet.** Use `-a neb`. **0% miner fee.**
 
-- **`-b [ADDR:]PORT`** (also `--api-bind`) turns on the API the way ccminer does:
+- **`-b [ADDR:]PORT`** (also `--api-bind`) enables the miner statistics API.
   `-b 4068` listens on this computer only, `-b 0.0.0.0:4068` on all interfaces,
-  `-b 0` turns it off. The port answers the ccminer text commands `summary`,
+  `-b 0` turns it off. The port answers the text commands `summary`,
   `threads` and `pool` (`echo -n summary | nc 127.0.0.1 4068`) and, as before,
   HTTP JSON for HiveOS, mmpOS and SMOS.
 - The RTX 5090 reached 4.60 GH/s on TESS after startup, up from 4.33 GH/s in v1.9.51.
