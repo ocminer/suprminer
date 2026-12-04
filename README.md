@@ -3,7 +3,40 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus/MCA OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
-## New in v1.9.75 · MCA on AMD: 2.6× to 3.2× the rate
+## New in v1.9.76 · Two coins on one card: NEB gets every TESS block, with Quantus, MCA or PRL
+
+**`--neb-tess-only` in dual mining.** On NVIDIA cards, mine a second coin on the card and let NEB take the whole card for
+every TESS block:
+the other coin mines during NEB's Kepler blocks, hands the card over when a TESS job arrives and gets it back afterwards.
+This now works with Quantus and MCA as well as PRL; both pools stay connected the whole time.
+
+```
+suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_ADDRESS.rig -p x \
+                  -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu YOUR_NEB_ADDRESS.rig -pp x --neb-tess-only
+```
+
+Measured live on the pools on Linux with the release build:
+
+| GPU | Partner coin | Its rate between the TESS blocks | NEB on the TESS blocks, mean per block | Hand-over |
+|---|---|---:|---:|---:|
+| RTX 5090, 600 W | Quantus | 1.56 GH/s | 11.5 GH/s | 3 to 14 ms |
+| RTX 5080, 400 W | Quantus | 0.88 GH/s | 5.4 GH/s | 3 to 12 ms |
+| RTX 5090, 600 W | MCA | 17.6 kH/s | 10.5 GH/s | 0 to 304 ms |
+
+Hand-over is the time until the other coin has left the card; a TESS block with a model the card has not prepared yet
+starts later (once 1.5 s on the RTX 5080). In the 10-minute Quantus runs the pools accepted 48 of 48
+Quantus and 9 of 10 NEB shares on the RTX 5090 (six TESS blocks, four of them at 12.8 GH/s) and 38 of 38 Quantus and 15 of 16
+NEB shares on the RTX 5080. `--prl-neb-tess-autoswitch` (PRL + NEB) works as before and is also accepted as
+`--neb-tess-autoswitch`.
+
+**PRL (old scheme) needs far less CPU.** The miner no longer keeps a CPU core busy per card while it mines `-a prlold`
+(or `-a prl` on a pool that still sends the old scheme): an RTX 4070 Ti SUPER now uses 6 % of one core, and an RTX 5080
+and an RTX 3070 together in one process use 6 %, at the hashrate of v1.9.75. Rigs with many cards and a small CPU benefit most.
+
+Everything else is unchanged from v1.9.75.
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.76)
+
+## v1.9.75 · MCA on AMD: 2.6× to 3.2× the rate
 
 MCA (MercaHash V2, `-a mca`) is much faster on AMD cards (OpenCL). 20-batch Linux benchmarks (`--mca-test`) with default
 miner settings; each card passed the CPU reference checks before timing:
