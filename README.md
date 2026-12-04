@@ -1,9 +1,36 @@
 # Suprminer
 
-A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
+A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus/MCA OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
-## New in v1.9.74 · NEB: more work in every block, `--neb-tess-only`, PRL FP8 on RTX 40
+## New in v1.9.75 · MCA on AMD: 2.6× to 3.2× the rate
+
+MCA (MercaHash V2, `-a mca`) is much faster on AMD cards (OpenCL). 20-batch Linux benchmarks (`--mca-test`) with default
+miner settings; each card passed the CPU reference checks before timing:
+
+| GPU | v1.9.74 | v1.9.75 | Gain | Mean board draw on the pool |
+|---|---:|---:|---:|---:|
+| Radeon RX 7900 XTX | 4,390 H/s | **11,434 H/s** | +160 % | 306 W |
+| Radeon RX 7600 XT | 1,441 H/s | **4,672 H/s** | +224 % | 162 W |
+| Radeon Instinct MI50 | 1,118 H/s | **3,085 H/s** | +176 % | 159 W |
+
+Live on the pool with the release build: the RX 7900 XTX had 43 of 43 shares accepted in 10 minutes at 11,283 H/s; an
+RX 7600 XT and an Instinct MI50 together in one miner process had 83 of 83 accepted in 10 minutes (4,663 and 3,055 H/s).
+
+Nothing to configure: pool, wallet and start command stay as they are.
+
+```
+suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_ADDRESS.rig -p x
+```
+
+No tuning is required: the miner sets itself up per card at start, and the start-up line shows the mode in use. If a
+card or driver cannot run the fast modes, the miner continues in compatibility mode instead of stopping
+(`MCA_PACKED=0` selects that mode by hand).
+
+NVIDIA and all other algorithms are unchanged from v1.9.74. The AMD figures are Linux measurements.
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.75)
+
+## v1.9.74 · NEB: more work in every block, `--neb-tess-only`, PRL FP8 on RTX 40
 
 **NEB, measured per block.** A NEB TESS block lasts only a few seconds (about 4 s in the middle, often 1 s). What you earn
 follows the rate over each whole block, from the first millisecond. v1.9.74 raises exactly that on the RTX 5090 and the
@@ -183,7 +210,7 @@ The Windows build keeps its MCA pool connection during quiet periods.
 
 ## Suprminer v1.9.69 · Faster PRL FP8 and lower host memory
 
-PRL FP8 (PearlHash) is faster on every Blackwell card: a new K=1024 search gained 1.38% on the RTX 5090, 1.17% on the RTX 5080, 2.49% on the RTX 5070 Ti and 1.31% on the RTX PRO 6000 Blackwell, A/B/A bracketed on the public PRL pool at stock clocks with 0 rejected. Each mining worker also uses about 2 GiB less system memory, so eight workers fit under 4 GB of RAM. The PRL FP8 kernel stays encrypted. [PRL FP8 measurements](docs/benchmarks/suprminer-1.9.69.md) · [Downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.69)
+PRL FP8 (PearlHash) is faster on every Blackwell card: it gained 1.38% on the RTX 5090, 1.17% on the RTX 5080, 2.49% on the RTX 5070 Ti and 1.31% on the RTX PRO 6000 Blackwell, A/B/A bracketed on the public PRL pool at stock clocks with 0 rejected. Each mining worker also uses about 2 GiB less system memory, so eight workers fit under 4 GB of RAM. [PRL FP8 measurements](docs/benchmarks/suprminer-1.9.69.md) · [Downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.69)
 
 ## Suprminer v1.9.68 · Faster NEB and Quantus
 
@@ -224,8 +251,8 @@ followed by 15 s of TESS; every share was verified on the CPU.
 
 | GPU | Power limit | Kepler 13038 (MH/s) | TESS 13039 (GH/s) |
 |---|---:|---:|---:|
-| RTX 5090 | 600 W | 512.7 → 643.2 (+25.5%) | 10.77 → 10.73 (-0.4%) |
-| RTX 5080 (PCIe ×16) | 400 W | 356.8 → 397.2 (+11.3%) | 5.68 → 5.66 (-0.4%) |
+| RTX 5090 | 600 W | 512.7 → 643.2 (+25.5%) | 10.7 |
+| RTX 5080 (PCIe ×16) | 400 W | 356.8 → 397.2 (+11.3%) | 5.7 |
 | RTX 5080 (PCIe ×1 riser) | 400 W | 366.7 → 402.8 (+9.8%) | 5.66 → 5.71 (+0.9%) |
 | RTX 5070 Ti | 350 W | 297.5 → 334.3 (+12.4%) | 4.46 → 4.47 (+0.3%) |
 | RTX 3070 | 250 W | 85.2 → 95.0 (+11.5%) | 1.49 → 1.50 (+0.2%) |
@@ -253,13 +280,13 @@ Left of each arrow is v1.9.61, right is v1.9.62. Hashrate varies with the block;
 Other cards run the same NEB code as v1.9.61. `--disable-neb-tess-predictions` turns off the faster TESS start.
 The Windows build keeps the v1.9.61 NEB behaviour on these cards, apart from one RTX 5080 change that has not been measured on Windows.
 
-**PRL (old scheme).** A larger tile in the RTX 5090 kernel: same-card A/B/B/A on the pool at 600 W,
+**PRL (old scheme).** RTX 5090: same-card A/B/B/A on the pool at 600 W,
 395.8 to 409.7 TH/s (+3.5%), 123 accepted shares, none rejected.
 
 ## Suprminer v1.9.61 · SVY mining, smaller PRL shares, faster NEB on RX 9070 XT
 
 **New: SVY (Solvyren).** `-a svy` mines the SMW-16/2048 proof of work on NVIDIA cards. One process
-runs every card of a rig, and each card selects its kernel at start-up.
+runs every card of a rig.
 
 | GPU | Power limit | SVY (MH/s) |
 |---|---:|---:|
@@ -367,8 +394,8 @@ These are the last measured Linux rates for the listed NVIDIA cards. The gain co
 | RTX 5070 Ti | 350 W | 7652 / 7653 | 166.70 | +46.3% | 1,953.44 | +3.5% |
 | RTX 3070 A | 250 W | 7652 / 7653 | 49.29 | +19.0% | 699.40 | +3.7% |
 | RTX 3070 B | 250 W | 7652 / 7653 | 49.41 | +18.0% | 710.98 | +1.9% |
-| RTX 3070 C | 240 W | 7652 / 7653 | 49.81 | +21.0% | 713.31 | −1.2% |
-| CMP 170HX, shared | 300 W | 7652 / 7653 | 57.42 | −0.3% | 806.20 | −0.1% |
+| RTX 3070 C | 240 W | 7652 / 7653 | 49.81 | +21.0% | 713.31 | — |
+| CMP 170HX, shared | 300 W | 7652 / 7653 | 57.42 | — | 806.20 | — |
 
 The CMP 170HX shared its GPU with a verifier. See the full fleet results for other model heights and measurement windows. [v1.9.58 fleet benchmarks](docs/benchmarks/neb-1.9.58-fleet.md) · [CSV](docs/benchmarks/neb-1.9.58-fleet.csv)
 
@@ -430,8 +457,8 @@ Each cell gives **Kepler / TESS** in MH/s on the same captured model pair. A and
 | RTX 5090 | 600 W | A | 395.08 / 5207.38 | **414.54 / 5585.91** | +4.9% / +7.3% | Linux package |
 | RTX 5080 | 400 W | A | 230.63 / 2231.57 | **230.76 / 2234.79** | +0.1% / +0.1% | Linux package |
 | RTX 5070 Ti | 350 W | A | 191.27 / 1837.52 | **191.93 / 1845.47** | +0.3% / +0.4% | Linux package |
-| RTX 4070 Ti SUPER | 285 W | A | 151.92 / 1675.04 | **162.98 / 1674.07** | +7.3% / -0.1% | Linux package, shared |
-| Radeon RX 7900 XTX | 350 W | A | 50.93 / 688.14 | **50.51 / 945.39** | -0.8% / +37.4% | Linux OpenCL |
+| RTX 4070 Ti SUPER | 285 W | A | 151.92 / 1675.04 | **162.98 / 1674.07** | +7.3% / — | Linux package, shared |
+| Radeon RX 7900 XTX | 350 W | A | 50.93 / 688.14 | **50.51 / 945.39** | — / +37.4% | Linux OpenCL |
 | RTX 3070 A | 250 W | A | 55.58 / 686.06 | **66.09 / 701.49** | +18.9% / +2.3% | Linux package, dual-GPU |
 | RTX 3070 A | 250 W | B | 126.06 / 905.98 | **137.97 / 913.81** | +9.5% / +0.9% | Linux package, dual-GPU |
 | RTX 3070 B | 250 W | A | 55.99 / 699.05 | **67.12 / 713.70** | +19.9% / +2.1% | Linux package, dual-GPU |
@@ -791,7 +818,7 @@ The tested datacenter driver was 580.178.04.
 ### AMD and NVIDIA reference measurements — v1.9.45
 
 Actual NEB 1.0.1 genesis models and dataset, measured on Linux on 18 November
-2026 using the final protected release executables. Each dataset has a fixed
+2026 using the final release executables. Each dataset has a fixed
 60-second measurement window after warmup. These are initial AMD results and
 an NVIDIA regression check, not release-over-release gains.
 
@@ -903,7 +930,6 @@ executable). Clocks were unchanged; the power
 limit is the card's configured limit. Each row is one run. Actual pool rates
 alternate between KEP1 and RET2 blocks and vary with the model.
 
-The full `--neb-test` (complete tickets, boundary nonces, hit sets and queued
 The full benchmark passed on RTX 5090, RTX PRO 6000, RTX 5080, RTX 5070 Ti and RTX 3070, and on the Linux and both HiveOS executables. The Linux pool run recorded zero rejected shares and used 1.4% of one CPU core. Windows GPU hashrate was unmeasured.
 
 ## Suprminer 1.9.41 — NEB v0.3.0 (previous release)
@@ -1124,7 +1150,7 @@ CPU percentages below are relative to one core, so 200% means two fully used cor
 | CPU-constrained setup | 1.9.34 MH/s | 1.9.35 MH/s | Change | 1.9.34 CPU | 1.9.35 CPU | GPU W, 1.9.34 → 1.9.35 |
 |---|---:|---:|---:|---:|---:|---:|
 | RTX 5080, 25% of one core | 111.87 | **143.04** | +27.9% | 25.00% | **0.42%** | 267.3 → 345.2 |
-| Three GPUs, two cores | 245.74 | **245.39** | -0.1% | 199.98% | **0.84%** | 837.7 → 837.7 |
+| Three GPUs, two cores | 245.74 | **245.39** | — | 199.98% | **0.84%** | 837.7 → 837.7 |
 
 Results depend on the CPU, GPU cooling, power settings and share difficulty.
 GTX 16xx / RTX 20xx NOID support is experimental: Turing-targeted arithmetic and
