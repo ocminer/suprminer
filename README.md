@@ -3,7 +3,26 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus/MCA OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
-## New in v1.9.77 · Faster old-scheme PRL on more RTX 30, 40 and 50 cards
+## New in v1.9.78 · MCA and NEB: tuned settings for more NVIDIA cards
+
+Suprminer v1.9.78 extends automatic tuning to more NVIDIA and AMD cards. Use your existing command.
+
+**MCA on RTX 30 and RTX 50 reference cards.** We measured the previous settings for unlisted cards and the family settings on three reference cards, using the same power limit for each pair.
+
+| GPU | Previous settings | Family settings | Gain |
+|---|---:|---:|---:|
+| RTX 3070, 240 W | 6,790 H/s | **7,936 H/s** | +16.9 % |
+| RTX 5070 Ti, 350 W | 15,688 H/s | **19,201 H/s** | +22.4 % |
+| RTX 5080, 400 W | 16,594 H/s | **20,105 H/s** | +21.2 % |
+
+**NEB on RTX 30 and RTX 40 cards.** On the RTX 3070 reference card the family settings ran the same recorded blocks at 292.5 MH/s on Kepler (previous settings 291.8) and 1,661 MH/s on TESS (previous settings 1,175, +41.3 %).
+
+**PRL FP8** now recognizes other NVIDIA Hopper cards, including H800. **AMD:** NEB extends its Radeon RX 7900 settings across Navi 31. Quantus Vulkan extends its tuned settings to compatible Navi 31, 32 and 33 cards using RADV.
+
+These reference cards already had tuned settings. Additional RTX 40 models, RTX 50 models with at least 30 GiB of VRAM, Hopper models and Radeon models beyond the reference boards were checked in software. Rates on those cards await hardware measurements. Share your card, power limit and hashrate on Discord. If a borrowed NEB or MCA profile fails its startup check, Suprminer retries with the previous settings.
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.78)
+
+## v1.9.77 · Faster old-scheme PRL on more RTX 30, 40 and 50 cards
 
 Suprminer v1.9.77 extends automatic old-scheme PRL tuning to RTX 30, 40 and 50 cards that previously had no dedicated settings. This includes the RTX 3080, 3090, 4080, 4090, 5070 and 5060 Ti. Use your existing command with `-a prlold` or `-a prl` on a pool that sends old-scheme jobs.
 
