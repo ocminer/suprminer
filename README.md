@@ -3,7 +3,50 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
-## New in v1.9.73 · PRL the whole time, NEB only on the TESS blocks: `--prl-neb-tess-autoswitch`
+## New in v1.9.74 · NEB: more work in every block, `--neb-tess-only`, PRL FP8 on RTX 40
+
+**NEB, measured per block.** A NEB TESS block lasts only a few seconds (about 4 s in the middle, often 1 s). What you earn
+follows the rate over each whole block, from the first millisecond. v1.9.74 raises exactly that on the RTX 5090 and the
+RTX 5070 Ti. Recorded mainnet block sequences with their real durations were replayed against v1.9.73, every share checked:
+
+| GPU | Replayed blocks | Kepler, mean per block | TESS, mean per block |
+|---|---|---:|---:|
+| RTX 5090, 600 W | six block pairs, one Kepler model | 1,049 → 1,198 MH/s (+14.2 %) | 9,925 → 12,015 MH/s (+21.1 %) |
+| RTX 5090, 600 W | six block pairs, new models in every block | level | 8,954 → 11,139 MH/s (+24.4 %) |
+| RTX 5070 Ti, 350 W | six block pairs, one Kepler model | 516 → 531 MH/s (+2.9 %) | 3,216 → 5,674 MH/s (+76.4 %) |
+| RTX 5070 Ti, 350 W | six block pairs, changing models | 404 → 404 MH/s | 4,555 → 5,739 MH/s (+26.0 %) |
+
+The gain depends on the Kepler model the network is using; with other models these two cards already started every block at
+full speed and stay as they were. Live on the pool, an RTX 5090 mined 16 TESS blocks in 20 minutes at 11.7 GH/s mean per
+block, blocks of 1.0 to 1.3 s included.
+
+**New: `--neb-tess-only`.** NEB mines only the TESS blocks. During every Kepler block the miner pauses completely and the
+card idles; the model of the next TESS block is prepared ahead, so every TESS block starts at once.
+
+```
+suprminer-neptune -a neb -o stratum+tcp://neb.suprnova.cc:7804 -u <YOUR_NEB_ADDRESS>.rig1 -p x --neb-tess-only
+```
+
+| GPU | TESS blocks | Between the TESS blocks |
+|---|---:|---|
+| RTX 5090, 600 W | 12.0 GH/s | idle, about 65 W |
+| RTX 5070 Ti, 350 W | 5.3 GH/s | idle, about 19 W |
+| RTX 3070, 240 W | 2.0 GH/s | idle, about 17 W |
+
+Measured live on the pool in runs of 10 to 12 minutes; the first batch of a TESS block starts a few milliseconds after its job.
+
+**PRL + NEB autoswitch (`--prl-neb-tess-autoswitch`).** In our RTX 5090 tests PRL handed the card to NEB in 0 to 1 ms and
+the first NEB batch usually started within 3 ms of the TESS job.
+
+**PRL FP8 on RTX 40.** `-a prl` now also mines the PRL FP8 scheme on RTX 40 cards. The shares are computed exactly as the
+network verifies them: an RTX 4070 Ti SUPER averaged 2.1 TH/s with 53 of 53 shares accepted on the FP8 pool in 10 minutes. This is
+the first implementation for these cards; while a pool still serves the old scheme, `-a prl` follows it at the card's usual
+rate, as before.
+
+**Help.** `suprminer-neptune -h` now lists all options in groups, with sections for two coins on one card and for TESS-only.
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.74)
+
+## v1.9.73 · PRL the whole time, NEB only on the TESS blocks: `--prl-neb-tess-autoswitch`
 
 NEB alternates between Kepler blocks and TESS blocks. With `--prl-neb-tess-autoswitch` one card mines **PRL during
 every Kepler block** and gives its **whole power to NEB for every TESS block**. NEB never mines a Kepler block in
