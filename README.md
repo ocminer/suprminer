@@ -3,7 +3,24 @@
 A multi-algorithm miner for NVIDIA GPUs, with separate NEB/Quantus/MCA OpenCL packages
 for AMD devices, plus a Quantus Vulkan option.
 
-## New in v1.9.76 · Two coins on one card: NEB gets every TESS block, with Quantus, MCA or PRL
+## New in v1.9.77 · Faster old-scheme PRL on more RTX 30, 40 and 50 cards
+
+Suprminer v1.9.77 extends automatic old-scheme PRL tuning to RTX 30, 40 and 50 cards that previously had no dedicated settings. This includes the RTX 3080, 3090, 4080, 4090, 5070 and 5060 Ti. Use your existing command with `-a prlold` or `-a prl` on a pool that sends old-scheme jobs.
+
+We measured the previous settings and the family settings on three reference cards, using the same build and the same power limit for each pair.
+
+| GPU | Previous settings | Family settings | Gain |
+|---|---:|---:|---:|
+| RTX 3070, 240 W | 62.9 TH/s | **73.8 TH/s** | +17.3 % |
+| RTX 4070 Ti SUPER, 285 W | 128.0 TH/s | **165.2 TH/s** | +29.1 % |
+| RTX 5090, 600 W limit | 392.6 TH/s at 600 W | **404.5 TH/s** at 574 W | +3.0 % |
+
+These reference cards already had tuned settings. Rates on additional models will vary. Share your card, power limit and hashrate on Discord. If a card fails the start-up check, Suprminer retries automatically. Set `PEARL_IMMA=0` to select compatibility mode manually.
+
+MCA keeps its pool connection active while NEB is mining a TESS block in dual mode.
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.77)
+
+## v1.9.76 · Two coins on one card: NEB gets every TESS block, with Quantus, MCA or PRL
 
 **`--neb-tess-only` in dual mining.** On NVIDIA cards, mine a second coin on the card and let NEB take the whole card for
 every TESS block:
