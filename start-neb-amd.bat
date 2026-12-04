@@ -2,28 +2,26 @@
 setlocal
 cd /d "%~dp0"
 
-REM AMD cards (OpenCL build). NVIDIA cards: use start-neb.bat.
-REM Replace the wallet below with your own NEB mainnet address (starts with neb1).
-set "WALLET=YOUR_NEB_WALLET_ADDRESS"
+REM Suprminer: NEB (NVIDIA and AMD cards)
+REM
+REM 1. Replace the address below with your own. 2. Save. 3. Double-click this file.
+set "NEB_WALLET=YOUR_NEB_WALLET_ADDRESS"
 set "WORKER=%COMPUTERNAME%"
-set "POOL=stratum+tcp://neb.suprnova.cc:7804"
 
-if /I "%WALLET%"=="YOUR_NEB_WALLET_ADDRESS" (
-    echo Edit WALLET near the top of start-neb-amd.bat, save it, then run it again.
-    echo Use your own NEB mainnet wallet address, starting with neb1.
+if /I "%NEB_WALLET%"=="YOUR_NEB_WALLET_ADDRESS" (
+    echo Open start-neb-amd.bat with Notepad, put your NEB address, it starts with neb1, into NEB_WALLET, save it and start it again.
     pause
     exit /b 64
 )
 if not exist "%~dp0suprminer-neptune-amd.exe" (
-    echo Extract the whole Windows miner ZIP before starting this file.
-    echo Keep start-neb-amd.bat next to suprminer-neptune-amd.exe and its DLLs.
+    echo Extract the whole miner ZIP first. Keep this file next to suprminer-neptune-amd.exe and its DLLs.
     pause
     exit /b 66
 )
 
-"%~dp0suprminer-neptune-amd.exe" -a neb -o "%POOL%" -u "%WALLET%.%WORKER%" -p x
+"%~dp0suprminer-neptune-amd.exe" -a neb -o stratum+tcp://neb.suprnova.cc:7804 -u %NEB_WALLET%.%WORKER% -p x
 set "MINER_EXIT=%ERRORLEVEL%"
 echo.
-echo Miner stopped. See NEB.md for setup and troubleshooting.
+echo Miner stopped. See EXAMPLES.md in this folder for all start files and options.
 pause
 exit /b %MINER_EXIT%
