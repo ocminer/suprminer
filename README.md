@@ -84,7 +84,48 @@ Dual mining needs an NVIDIA card.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.79 · Ready for the NEB hard fork, start files for every coin, faster old-scheme PRL on RTX 30 and RTX 40
+## New in v1.9.80 · Faster Quantus on RTX 50 and datacenter cards, faster old-scheme PRL on RTX 30 and RTX 40
+
+**NEB hard fork at block 30420 (about 9 December 2026, 15:00 UTC): run v1.9.79 or newer before that block.** v1.9.80
+contains the same fork support: it follows the pool and changes over by itself, with your existing command.
+
+**Quantus (`-a quantus`) on NVIDIA.** New kernels for the desktop RTX 50 cards and for datacenter cards. Same card, same
+power limit (the card's full board power), v1.9.79 before and v1.9.80 after:
+
+| GPU | v1.9.79 | v1.9.80 | Gain |
+|---|---:|---:|---:|
+| RTX 5090, 600 W | 1,558 MH/s | **1,630 MH/s** | +4.6 % |
+| RTX 5080, 400 W | 883 MH/s | **920 MH/s** | +4.2 % |
+| RTX 5070 Ti, 350 W | 721 MH/s | **754 MH/s** | +4.6 % |
+| RTX PRO 6000 Blackwell | 1,408 MH/s | **1,696 MH/s** | +20.5 % |
+| H100 80 GB | 747 MH/s | **864 MH/s** | +15.7 % |
+| CMP 170HX | 287 MH/s | **339 MH/s** | +18.4 % |
+
+The RTX 50 rows were measured with the release binaries. The three datacenter rows were measured live on our pool on
+5 December with a development build that contains the same kernels; every other card of the same class (A100, H200 and
+the other Ampere and Hopper datacenter cards) selects the same kernel by itself. The Windows package contains the same Quantus kernels; the figures were measured on Linux.
+
+**Old-scheme PRL (`-a prlold`, and `-a prl` while a pool sends the old scheme) on RTX 30 and RTX 40 cards, Linux.**
+Measured on our pool with the release binaries, same card and power limit:
+
+| GPU | v1.9.79 | v1.9.80 | Gain |
+|---|---:|---:|---:|
+| RTX 3070, 250 W | 79.1 TH/s | **82.7 TH/s** | +4.6 % |
+| RTX 4070 Ti SUPER, 285 W | 169.6 TH/s | **176.9 TH/s** | +4.3 % |
+
+The other RTX 30 and RTX 40 cards take the same path by class. This applies to the Linux, HiveOS, mmpOS, SMOS and Docker
+packages; the Windows package mines PRL at its previous rates. Found proofs are also written out faster on every card.
+
+**PRL FP8 fork.** `-a prl` already mines the FP8 scheme and switches by itself when the pool does. Test it today on our
+FP8 test pool: https://prl-test.suprnova.cc (RTX 5090 363 TH/s, RTX 5080 204 TH/s, RTX 5070 Ti 180 TH/s at full board
+power, measured on 6 December).
+
+**Dual mining.** One card can mine two coins: PRL + NEB, Quantus + NEB, MCA + PRL, MCA + Quantus. Start files for the
+common pairs are in every package; the [EXAMPLES section of the README](https://github.com/ocminer/suprminer#examples--start-files-for-every-coin-and-for-dual-mining) lists the command lines.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.80)
+
+## v1.9.79 · Ready for the NEB hard fork, start files for every coin, faster old-scheme PRL on RTX 30 and RTX 40
 
 **NEB hard fork at block 30420 (about 9 December 2026, 15:00 UTC): update before that block.** From block 30420 every NEB
 attempt uses both models. Suprminer v1.9.79 follows the pool and changes over by itself at the fork block, on NVIDIA and
