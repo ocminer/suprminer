@@ -84,7 +84,44 @@ Dual mining needs an NVIDIA card.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.80 · Faster Quantus on RTX 50 and datacenter cards, faster old-scheme PRL on RTX 30 and RTX 40
+## New in v1.9.81 · NEB after the hard fork: far more work on every combined job, faster Quantus on RTX 50
+
+**NEB hard fork at block 30420 (about 9 December 2026, 15:00 UTC).** From the fork every NEB attempt covers both
+models (Kepler and TESS). v1.9.79 and newer mine these combined jobs; v1.9.81 mines them with a new kernel that does far
+more work on every job. Update before the fork: the miner follows the pool and changes over by itself, with your
+existing command.
+
+**NEB (`-a neb`) on NVIDIA, combined jobs.** Measured with the release binaries: same card, same power limit (the
+card's full board power), the same replayed sequence of combined jobs with a model change at every block, credited
+work, v1.9.80 before and v1.9.81 after:
+
+| GPU | v1.9.80 | v1.9.81 | Gain |
+|---|---:|---:|---:|
+| RTX 5090, 600 W | 701 MH/s | **1,282 MH/s** | +83 % |
+| RTX 5080, 400 W | 437 MH/s | **668 MH/s** | +53 % |
+| RTX 4070 Ti SUPER, 285 W | 340 MH/s | **497 MH/s** | +46 % |
+| RTX 3070, 250 W | 151 MH/s | **238 MH/s** | +58 % |
+
+The rate of a combined job moves with the two models of the block, so your display will differ from block to block.
+The other RTX 30, RTX 40 and RTX 50 cards take the same kernel by class. The Windows package contains it too; the
+figures were measured on Linux. NEB on AMD is unchanged.
+
+**Quantus (`-a quantus`) on desktop RTX 50 cards.** A further kernel step, same card and power limit (measured on
+6 December; the release binary showed the same step on a second RTX 5090):
+
+| GPU | v1.9.80 | v1.9.81 | Gain |
+|---|---:|---:|---:|
+| RTX 5090, 600 W | 1,632 MH/s | **1,698 MH/s** | +4.1 % |
+| RTX 5080, 400 W | 928 MH/s | **966 MH/s** | +4.1 % |
+
+The RTX 5070 Ti takes the same kernel. Quantus on the other NVIDIA cards and on AMD is unchanged.
+
+**Old-scheme PRL (`-a prlold`, and `-a prl` while a pool sends the old scheme), Linux.** RTX 5090: 404 → 408 TH/s at
+about 36 W less. RTX 4070 Ti SUPER and RTX 3070: about +0.5 %.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.81)
+
+## v1.9.80 · Faster Quantus on RTX 50 and datacenter cards, faster old-scheme PRL on RTX 30 and RTX 40
 
 **NEB hard fork at block 30420 (about 9 December 2026, 15:00 UTC): run v1.9.79 or newer before that block.** v1.9.80
 contains the same fork support: it follows the pool and changes over by itself, with your existing command.
