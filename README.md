@@ -84,7 +84,34 @@ Dual mining needs an NVIDIA card.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.81 · NEB after the hard fork: far more work on every combined job, faster Quantus on RTX 50
+## New in v1.9.82 · MCA: faster on RTX 30 and RTX 40, shares sent while a scan runs, no lost work at a new block
+
+**MCA (`-a mca`) on RTX 40 and RTX 30 cards.** These cards now use the kernel family of the RTX 50 cards. Measured
+with the release binaries: same card, same power limit (the card's full board power), built-in benchmark, v1.9.81
+before and v1.9.82 after:
+
+| GPU | v1.9.81 | v1.9.82 | Gain |
+|---|---:|---:|---:|
+| RTX 4070 Ti SUPER, 285 W | 12.47 kH/s | **15.39 kH/s** | +23 % |
+| RTX 3070, 250 W | 8.45 kH/s | **8.95 kH/s** | +6 % |
+
+The other RTX 30 and RTX 40 cards take the same kernel by class, with their own memory size.
+
+**MCA: shares go to the pool while a scan is running, and a new block is picked up at once.** On RTX 30, RTX 40 and
+RTX 50 cards one MCA scan takes between two and four seconds. Until now its shares were sent when the scan had
+finished, and at a new block the card first finished the scan it was in. v1.9.82 sends every share as soon as its
+round is done and changes to the new block within about 0.2 seconds. Nothing in your command changes; you will see
+more accepted shares for the same hashrate display and next to no "job not found" rejects at block changes. The
+hashrate display of the RTX 50 cards is unchanged (RTX 5090 37.1 kH/s, RTX 5080 20.1 kH/s,
+RTX 5070 Ti 19.2 kH/s).
+
+MCA on AMD, on datacenter cards and in dual mining (MCA + PRL, MCA + Quantus, MCA + NEB) works as before. NEB,
+Quantus and PRL are unchanged against v1.9.81. The Windows package contains the same changes; the figures were
+measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.82)
+
+## v1.9.81 · NEB after the hard fork: far more work on every combined job, faster Quantus on RTX 50
 
 **NEB hard fork at block 30420 (about 9 December 2026, 15:00 UTC).** From the fork every NEB attempt covers both
 models (Kepler and TESS). v1.9.79 and newer mine these combined jobs; v1.9.81 mines them with a new kernel that does far
