@@ -17,6 +17,8 @@ start it (Windows: double-click the `.bat`; Linux: `./start-<name>.sh`). The wor
 | DUAL: PRL + NEB on one card | `start-dual-prl-neb.bat` | `start-dual-prl-neb.sh` | NVIDIA |
 | DUAL: Quantus + NEB on one card | `start-dual-quantus-neb.bat` | `start-dual-quantus-neb.sh` | NVIDIA |
 | DUAL: MCA + PRL on one card | `start-dual-mca-prl.bat` | `start-dual-mca-prl.sh` | NVIDIA |
+| DUAL: MCA + Quantus on one card | `start-dual-mca-quantus.bat` | `start-dual-mca-quantus.sh` | NVIDIA |
+| DUAL: MCA + NEB on one card | `start-dual-mca-neb.bat` | `start-dual-mca-neb.sh` | NVIDIA |
 
 Run these commands from the extracted folder. On Windows, replace `./suprminer-neptune` with `.\suprminer-neptune.exe`.
 Replace the wallet addresses and set `rig1` to your worker name.
@@ -71,11 +73,88 @@ The card mines Quantus and switches completely to NEB for every NEB TESS block, 
 
 Both coins are mined at the same time on the same card. The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake.
 
+**DUAL: MCA + Quantus on one card** (NVIDIA cards)
+
+```
+./suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_WALLET_ADDRESS.rig1 -p x -aa quantus -oo stratum+tcp://quantus.suprnova.cc:7071 -uu YOUR_QUANTUS_WALLET_ADDRESS.rig1 -pp x
+```
+
+Both coins are mined at the same time on the same card. MCA takes 75 % of the card unless you say otherwise. Add --dual-split 90 to give MCA nearly the whole card, or --dual-split 50 to give Quantus more. The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake.
+
+**DUAL: MCA + NEB on one card** (NVIDIA cards)
+
+```
+./suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_WALLET_ADDRESS.rig1 -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu YOUR_NEB_WALLET_ADDRESS.rig1 -pp x
+```
+
+Both coins are mined at the same time on the same card, half of the card each unless you say otherwise. Add --dual-split 70 to give MCA more of the card, or --dual-split 30 to give NEB more. The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake.
+
 ### Dual mining: the rule that trips people up
 
 One miner process, two coins: the FIRST coin uses `-a -o -u -p`, the SECOND coin uses the same letters doubled:
 `-aa -oo -uu -pp`. If `-u` appears twice the miner stops with a message about two users: change the second one to `-uu`.
 Dual mining needs an NVIDIA card.
+
+### Dual mining with MCA: dividing the card and getting the best speed
+
+MCA can share a card with Quantus, NEB or PRL. Both coins mine at the same time; you decide how much of the
+card each one gets with ONE option:
+
+`--dual-split <percent>` is the share of the card aimed at the FIRST coin (`-a`); the second coin (`-aa`) gets
+the rest. Allowed: 10 to 90. `--dual-split 80` favours the first coin, `--dual-split 20` the second.
+
+```
+./suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_WALLET_ADDRESS.rig1 -p x -aa quantus -oo stratum+tcp://quantus.suprnova.cc:7071 -uu YOUR_QUANTUS_WALLET_ADDRESS.rig1 -pp x --dual-split 90
+```
+
+Here MCA is the first coin and gets 90 % of the card. The order matters: with `-a quantus ... -aa mca` the same
+`--dual-split 90` gives 90 % to Quantus.
+
+**Without the option** the miner uses a default for the pair:
+
+| Pair | Default | Why |
+|---|---|---|
+| MCA + Quantus | MCA 75 %, Quantus the rest | Quantus needs almost no card memory, MCA needs a lot |
+| MCA + NEB | half each | both need card memory |
+| MCA + PRL | half each | both need card memory |
+
+**What to expect.** The two coins share one card and one power limit, so both together never reach 100 % + 100 %.
+They also do not lose in the same proportion. Measured on an RTX 5090 at 600 W (percent of the rate each coin
+reaches alone on the card):
+
+| Pair | Share for MCA | MCA | Other coin |
+|---|---|---|---|
+| MCA + Quantus | 20 % | 24 % | 81 % |
+| MCA + Quantus | 50 % | 59 % | 57 % |
+| MCA + Quantus | 75 % (default) | 85 % | 37 % |
+| MCA + Quantus | 90 % | 98 % | 26 % |
+| MCA + NEB | 25 % | 29 % | 56 % |
+| MCA + NEB | 50 % (default) | 53 % | 48 % |
+| MCA + NEB | 75 % | 80 % | 30 % |
+
+The NEB rows are for the jobs NEB sends from block 30420 on.
+
+**How to find your best setting.**
+
+1. Start the pair without `--dual-split` and let it run for five minutes. The miner prints one rate line per coin.
+2. Work out what each coin earns per day at that rate (a mining calculator or the pool's statistics page) and add the two.
+3. Restart with a share that favours the coin that earns more per percent of the card, for example `--dual-split 90`,
+   and compare the sum. Two or three tries are enough; the table above shows where the rates go.
+4. Keep the board power limit at the value you use for one coin: both coins together fill it.
+
+**Good to know.**
+
+- `--dual-split` works for pairs with MCA. For other pairs the miner stops with a message.
+- NEB needs about 8 to 10 GB of card memory for its tables. The table was measured on a 32 GB card. On a card with
+  16 GB or less give MCA a smaller share (`--dual-split 30` with MCA first) and check that NEB reaches a normal rate.
+- `--dual-mca-vram <percent>` is the same setting written from MCA's side (MCA's share whatever the order).
+  Use one of the two, not both.
+- `--dual-neb-batch <nonces>` limits NEB's batches in a pair. Beside MCA you do not need it: NEB runs with its
+  normal batches there, which is faster.
+- NEB hard fork (block 30420): the switches that gave NEB the card only for TESS blocks (`--neb-tess-only`,
+  `--prl-neb-tess-autoswitch`) have no TESS-only blocks left. With MCA as the second coin the miner then mines
+  both coins together and `--dual-split` divides the card. With PRL or Quantus as the second coin NEB keeps the
+  card: remove the switch option and use a pair with MCA, or one coin per card.
 
 ### Useful options
 
@@ -84,7 +163,74 @@ Dual mining needs an NVIDIA card.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.82 · MCA: faster on RTX 30 and RTX 40, shares sent while a scan runs, no lost work at a new block
+## New in v1.9.83 · Faster old-scheme PRL and Quantus on RTX 50, two coins on one card with MCA: you choose the split
+
+**Old-scheme PRL (`-a prlold`, and `-a prl` while a pool sends the old scheme) on RTX 5090, RTX 5080 and RTX 5070 Ti,
+Linux.** A new scan for these three cards: more work and less power. Measured on our pool with the release binaries,
+same card, same power limit (the card's full board power), v1.9.82 before and v1.9.83 after:
+
+| GPU | v1.9.82 | v1.9.83 | Gain | Power drawn |
+|---|---:|---:|---:|---:|
+| RTX 5090, 600 W limit | 408.0 TH/s | **419.9 TH/s** | +2.9 % | 550 W → 510 W |
+| RTX 5080, 400 W limit | 228.7 TH/s | **239.1 TH/s** | +4.6 % | 391 W → 343 W |
+| RTX 5070 Ti, 350 W limit | 188.4 TH/s | **194.0 TH/s** | +3.0 % | 312 W → 264 W |
+
+The miner selects the new scan by itself on these cards when PRL is mined alone; it checks itself at start and
+goes back to the v1.9.82 scan if that check does not pass. Shares found in the scan that was running when the pool
+updated the job are now sent as well. This applies to the Linux, HiveOS, mmpOS, SMOS and Docker packages; the Windows
+package and all other cards mine PRL at their previous rates. PRL FP8 is unchanged (RTX 5090 354 TH/s,
+RTX 5080 204 TH/s, RTX 5070 Ti 179 TH/s on the test pool with the release binary).
+
+**Quantus (`-a quantus`) on RTX 5090, RTX 5080 and RTX 5070 Ti.** Measured on our pool with the release binaries,
+same card and power limit:
+
+| GPU | v1.9.82 | v1.9.83 | Gain |
+|---|---:|---:|---:|
+| RTX 5090, 600 W | 1,699 MH/s | **1,751 MH/s** | +3.1 % |
+| RTX 5080, 400 W | 961 MH/s | **988 MH/s** | +2.8 % |
+| RTX 5070 Ti, 350 W | 784 MH/s | **809 MH/s** | +3.1 % |
+
+The Windows package contains the same Quantus kernels; the figures were measured on Linux.
+
+**New: `--dual-split <percent>` divides the card between the two coins.** When MCA shares a card with Quantus, NEB
+or PRL, this one option sets how much of the card the FIRST coin (`-a`) gets; the second coin (`-aa`) gets the rest
+(10 to 90). `--dual-split 80` favours the first coin, `--dual-split 20` the second.
+
+```
+./suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_WALLET_ADDRESS.rig1 -p x -aa quantus -oo stratum+tcp://quantus.suprnova.cc:7071 -uu YOUR_QUANTUS_WALLET_ADDRESS.rig1 -pp x --dual-split 90
+```
+
+Without the option the miner picks a default for the pair: MCA 75 % beside Quantus (Quantus needs almost no card
+memory), half each beside NEB or PRL. Measured with the release binary on an RTX 5090 at 600 W, as percent of the
+rate each coin reaches alone on the same card:
+
+| Pair | Share for MCA | MCA | Other coin |
+|---|---|---:|---:|
+| MCA + Quantus | 50 % | 59 % | 57 % |
+| MCA + Quantus | 75 % (default) | 85 % | 38 % |
+| MCA + Quantus | 90 % | 98 % | 26 % |
+| MCA + NEB | 25 % | 28 % | 74 % |
+| MCA + NEB | 50 % (default) | 52 % | 64 % |
+| MCA + NEB | 75 % | 76 % | 41 % |
+
+To find your best setting, run the pair for five minutes, work out what each coin earns at its printed rate, then
+move the split towards the coin that earns more and compare. `suprminer-neptune -h` and EXAMPLES.md explain it step
+by step.
+
+**NEB beside MCA keeps far more of its speed, and after the NEB hard fork both coins keep mining.** NEB now runs with
+its normal batches when MCA is the other coin. Since the fork (block 30420) every NEB attempt covers both models; with
+`--neb-tess-only` or the autoswitch and MCA as the other coin the miner now mines both coins together, and
+`--dual-split` divides the card. Pairs of NEB with PRL or Quantus behave as in v1.9.82.
+
+**Start files.** New ready-to-edit start files for MCA + Quantus and MCA + NEB (`start-dual-mca-quantus`,
+`start-dual-mca-neb`, Windows `.bat` and Linux `.sh`).
+
+NEB, MCA and PRL FP8 mined alone are unchanged against v1.9.82, and so are MCA + PRL without the new option and AMD.
+The figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.83)
+
+## v1.9.82 · MCA: faster on RTX 30 and RTX 40, shares sent while a scan runs, no lost work at a new block
 
 **MCA (`-a mca`) on RTX 40 and RTX 30 cards.** These cards now use the kernel family of the RTX 50 cards. Measured
 with the release binaries: same card, same power limit (the card's full board power), built-in benchmark, v1.9.81
