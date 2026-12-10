@@ -97,7 +97,7 @@ Dual mining needs an NVIDIA card.
 
 ### Dual mining: dividing the card and getting the best speed
 
-Any two of NEB, PRL, Quantus and MCA can share a card. You decide how much of the card each one gets with ONE option:
+Any two of NEB, PRL, Quantus, MCA and NOID can share a card. You decide how much of the card each one gets with ONE option:
 
 `--dual-split <percent>` is the share of the card for the FIRST coin (`-a`); the second coin (`-aa`) gets
 the rest. Allowed: 10 to 90. `--dual-split 80` favours the first coin, `--dual-split 20` the second.
@@ -109,17 +109,21 @@ the rest. Allowed: 10 to 90. `--dual-split 80` favours the first coin, `--dual-s
 Here Quantus is the first coin and gets 70 % of the card, NEB 30 %. The order matters: with `-a neb ... -aa quantus` the same
 `--dual-split 70` gives 70 % to NEB.
 
-**Pairs without MCA (Quantus + NEB, NEB + PRL, PRL + Quantus)** take turns: each coin has the whole card for its share
+**Pairs without MCA (Quantus + NEB, NEB + PRL, PRL + Quantus, and NOID with any of them)** take turns: each coin has the whole card for its share
 of the time, so each reaches about its share of the rate it has alone. Measured on an RTX 5090 at 600 W (percent of the solo rate):
 
 | Pair | Share for the first coin | First coin | Second coin |
 |---|---|---|---|
-| Quantus + NEB | 30 % | 31 % | 68 % |
-| Quantus + NEB | 50 % (default) | 51 % | 48 % |
-| Quantus + NEB | 70 % | 70 % | 29 % |
-| PRL + Quantus | 50 % (default) | 51 % | 43 % |
+| Quantus + NEB | 30 % | 30 % | 65 % |
+| Quantus + NEB | 50 % (default) | 50 % | 47 % |
+| Quantus + NEB | 70 % | 70 % | 26 % |
+| PRL + Quantus | 50 % (default) | 51 % | 44 % |
 | PRL + Quantus | 70 % | 70 % | 24 % |
-| NEB + PRL | 50 % (default) | 55 % | 47 % |
+| NEB + PRL | 50 % (default) | 47 % | 50 % |
+| NOID + NEB | 50 % (default) | 50 % | 46 % |
+| NOID + NEB | 70 % | 70 % | 27 % |
+| Quantus + NOID | 50 % (default) | 50 % | 50 % |
+| PRL + NOID | 50 % (default) | 47 % | 43 % |
 
 This is how NEB is dual mined after its hard fork (block 30420). Every NEB job needs the card now, so the old
 switches `--neb-tess-only` and `--prl-neb-tess-autoswitch` are replaced by `--dual-split` in a pair. The rate lines
@@ -132,7 +136,7 @@ of the two coins go up and down as they take turns; judge by the average over a 
 | Pair | Default | Why |
 |---|---|---|
 | MCA + Quantus | MCA 75 %, Quantus the rest | Quantus needs almost no card memory, MCA needs a lot |
-| Quantus + NEB, NEB + PRL, PRL + Quantus | half each | the coins take turns |
+| Quantus + NEB, NEB + PRL, PRL + Quantus, NOID with any of them | half each | the coins take turns |
 | MCA + NEB | half each | both need card memory |
 | MCA + PRL | half each | both need card memory |
 
@@ -178,7 +182,47 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.85 · Faster NEB and Quantus on RTX 50, `--dual-split` for every pair: dual mining with NEB after the hard fork
+## New in v1.9.86 · NEB faster again on RTX 50, NOID joins dual mining
+
+**NEB (`-a neb`) is faster again on RTX 50 cards.** Measured with the release binaries on the same card at its full
+board power, both versions on the same sequence of jobs:
+
+| GPU | v1.9.85 | v1.9.86 | Gain |
+|---|---:|---:|---:|
+| RTX 5090, 600 W | 1,228 MH/s | **1,250 MH/s** | +1.8 % |
+| RTX 5080, 400 W | 658 MH/s | **674 MH/s** | +2.4 % |
+| RTX 5070 Ti, 350 W | 551 MH/s | **569 MH/s** | +3.2 % |
+
+The NEB rate follows the models of the current block, so the figure on your rig moves with the chain. Other cards
+mine NEB at their v1.9.85 rates.
+
+**New: NOID in dual mining.** NOID can now be one of the two coins on a card, together with NEB, Quantus, PRL or MCA,
+and `--dual-split <percent>` divides the card as for the other pairs (the share of the FIRST coin, 10 to 90):
+
+```
+./suprminer-neptune -a noid -o stratum+tcp://noid.suprnova.cc:3337 -u YOUR_NOID_ADDRESS.rig1 -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu YOUR_NEB_WALLET_ADDRESS.rig1 -pp x --dual-split 50
+```
+
+Measured with the release binary on an RTX 5090 at 600 W, as percent of the rate each coin reaches alone on the
+same card:
+
+| Pair | `--dual-split` | First coin | Second coin |
+|---|---|---:|---:|
+| NOID + NEB | 50 | 50 % | 48 % |
+| NOID + NEB | 70 | 70 % | 29 % |
+| Quantus + NOID | 50 | 50 % | 50 % |
+| PRL (old scheme) + NOID | 50 | 51 % | 44 % |
+| MCA + NOID | default | 69 % | 39 % |
+
+**Quantus (`-a quantus`)** gains a little on RTX 5080 and RTX 5070 Ti (1,022 → 1,028 MH/s and 836 → 842 MH/s on our
+pool with the release binaries).
+
+MCA, PRL and PRL FP8 mined alone and AMD are unchanged against v1.9.85. The Windows package contains the same NEB
+and Quantus kernels; the figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.86)
+
+## v1.9.85 · Faster NEB and Quantus on RTX 50, `--dual-split` for every pair: dual mining with NEB after the hard fork
 
 **NEB (`-a neb`) is faster on RTX 50 cards.** Measured with the release binaries on the same card at its full board
 power, both versions on the same sequence of jobs:

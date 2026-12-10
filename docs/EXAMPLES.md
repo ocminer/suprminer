@@ -92,7 +92,7 @@ Dual mining needs an NVIDIA card.
 
 ## Dual mining: dividing the card and getting the best speed
 
-Any two of NEB, PRL, Quantus and MCA can share a card. You decide how much of the card each one gets with ONE option:
+Any two of NEB, PRL, Quantus, MCA and NOID can share a card. You decide how much of the card each one gets with ONE option:
 
 `--dual-split <percent>` is the share of the card for the FIRST coin (`-a`); the second coin (`-aa`) gets
 the rest. Allowed: 10 to 90. `--dual-split 80` favours the first coin, `--dual-split 20` the second.
@@ -104,17 +104,21 @@ the rest. Allowed: 10 to 90. `--dual-split 80` favours the first coin, `--dual-s
 Here Quantus is the first coin and gets 70 % of the card, NEB 30 %. The order matters: with `-a neb ... -aa quantus` the same
 `--dual-split 70` gives 70 % to NEB.
 
-**Pairs without MCA (Quantus + NEB, NEB + PRL, PRL + Quantus)** take turns: each coin has the whole card for its share
+**Pairs without MCA (Quantus + NEB, NEB + PRL, PRL + Quantus, and NOID with any of them)** take turns: each coin has the whole card for its share
 of the time, so each reaches about its share of the rate it has alone. Measured on an RTX 5090 at 600 W (percent of the solo rate):
 
 | Pair | Share for the first coin | First coin | Second coin |
 |---|---|---|---|
-| Quantus + NEB | 30 % | 31 % | 68 % |
-| Quantus + NEB | 50 % (default) | 51 % | 48 % |
-| Quantus + NEB | 70 % | 70 % | 29 % |
-| PRL + Quantus | 50 % (default) | 51 % | 43 % |
+| Quantus + NEB | 30 % | 30 % | 65 % |
+| Quantus + NEB | 50 % (default) | 50 % | 47 % |
+| Quantus + NEB | 70 % | 70 % | 26 % |
+| PRL + Quantus | 50 % (default) | 51 % | 44 % |
 | PRL + Quantus | 70 % | 70 % | 24 % |
-| NEB + PRL | 50 % (default) | 55 % | 47 % |
+| NEB + PRL | 50 % (default) | 47 % | 50 % |
+| NOID + NEB | 50 % (default) | 50 % | 46 % |
+| NOID + NEB | 70 % | 70 % | 27 % |
+| Quantus + NOID | 50 % (default) | 50 % | 50 % |
+| PRL + NOID | 50 % (default) | 47 % | 43 % |
 
 This is how NEB is dual mined after its hard fork (block 30420). Every NEB job needs the card now, so the old
 switches `--neb-tess-only` and `--prl-neb-tess-autoswitch` are replaced by `--dual-split` in a pair. The rate lines
@@ -127,7 +131,7 @@ of the two coins go up and down as they take turns; judge by the average over a 
 | Pair | Default | Why |
 |---|---|---|
 | MCA + Quantus | MCA 75 %, Quantus the rest | Quantus needs almost no card memory, MCA needs a lot |
-| Quantus + NEB, NEB + PRL, PRL + Quantus | half each | the coins take turns |
+| Quantus + NEB, NEB + PRL, PRL + Quantus, NOID with any of them | half each | the coins take turns |
 | MCA + NEB | half each | both need card memory |
 | MCA + PRL | half each | both need card memory |
 
