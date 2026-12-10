@@ -47,18 +47,18 @@ Replace the wallet addresses and set `rig1` to your worker name.
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 
 ```
-./suprminer-neptune -a neb -o stratum+tcp://neb.suprnova.cc:7804 -u YOUR_NEB_WALLET_ADDRESS.rig1 -p x -aa prlold -oo stratum+tcp://prl.suprnova.cc:3373 -uu YOUR_PRL_WALLET_ADDRESS.rig1 -pp x --prl-neb-tess-autoswitch
+./suprminer-neptune -a neb -o stratum+tcp://neb.suprnova.cc:7804 -u YOUR_NEB_WALLET_ADDRESS.rig1 -p x -aa prlold -oo stratum+tcp://prl.suprnova.cc:3373 -uu YOUR_PRL_WALLET_ADDRESS.rig1 -pp x
 ```
 
-The card mines PRL and switches completely to NEB for every NEB TESS block, then back. The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake. From the NEB hard fork (block 30420, about 9 December 2026) NEB needs the card for every block: the switch turns itself off and NEB keeps the card. Use start-dual-mca-prl or one coin per card after the fork.
+The two coins take turns on the card, half of the time each unless you say otherwise. Add --dual-split 70 to give NEB (the first coin) 70 % of the card, or --dual-split 30 to give PRL more. The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake.
 
 **DUAL: Quantus + NEB on one card** (NVIDIA cards)
 
 ```
-./suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_WALLET_ADDRESS.rig1 -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu YOUR_NEB_WALLET_ADDRESS.rig1 -pp x --neb-tess-only
+./suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_WALLET_ADDRESS.rig1 -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu YOUR_NEB_WALLET_ADDRESS.rig1 -pp x
 ```
 
-The card mines Quantus and switches completely to NEB for every NEB TESS block, then back. The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake. From the NEB hard fork (block 30420, about 9 December 2026) NEB needs the card for every block: the switch turns itself off and NEB keeps the card.
+The two coins take turns on the card, half of the time each unless you say otherwise. Add --dual-split 70 to give Quantus (the first coin) 70 % of the card, or --dual-split 30 to give NEB more. The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake.
 
 **DUAL: MCA + PRL on one card** (NVIDIA cards)
 
@@ -90,26 +90,44 @@ One miner process, two coins: the FIRST coin uses `-a -o -u -p`, the SECOND coin
 `-aa -oo -uu -pp`. If `-u` appears twice the miner stops with a message about two users: change the second one to `-uu`.
 Dual mining needs an NVIDIA card.
 
-## Dual mining with MCA: dividing the card and getting the best speed
+## Dual mining: dividing the card and getting the best speed
 
-MCA can share a card with Quantus, NEB or PRL. Both coins mine at the same time; you decide how much of the
-card each one gets with ONE option:
+Any two of NEB, PRL, Quantus and MCA can share a card. You decide how much of the card each one gets with ONE option:
 
-`--dual-split <percent>` is the share of the card aimed at the FIRST coin (`-a`); the second coin (`-aa`) gets
+`--dual-split <percent>` is the share of the card for the FIRST coin (`-a`); the second coin (`-aa`) gets
 the rest. Allowed: 10 to 90. `--dual-split 80` favours the first coin, `--dual-split 20` the second.
 
 ```
-./suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_WALLET_ADDRESS.rig1 -p x -aa quantus -oo stratum+tcp://quantus.suprnova.cc:7071 -uu YOUR_QUANTUS_WALLET_ADDRESS.rig1 -pp x --dual-split 90
+./suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_WALLET_ADDRESS.rig1 -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu YOUR_NEB_WALLET_ADDRESS.rig1 -pp x --dual-split 70
 ```
 
-Here MCA is the first coin and gets 90 % of the card. The order matters: with `-a quantus ... -aa mca` the same
-`--dual-split 90` gives 90 % to Quantus.
+Here Quantus is the first coin and gets 70 % of the card, NEB 30 %. The order matters: with `-a neb ... -aa quantus` the same
+`--dual-split 70` gives 70 % to NEB.
+
+**Pairs without MCA (Quantus + NEB, NEB + PRL, PRL + Quantus)** take turns: each coin has the whole card for its share
+of the time, so each reaches about its share of the rate it has alone. Measured on an RTX 5090 at 600 W (percent of the solo rate):
+
+| Pair | Share for the first coin | First coin | Second coin |
+|---|---|---|---|
+| Quantus + NEB | 30 % | 31 % | 68 % |
+| Quantus + NEB | 50 % (default) | 51 % | 48 % |
+| Quantus + NEB | 70 % | 70 % | 29 % |
+| PRL + Quantus | 50 % (default) | 51 % | 43 % |
+| PRL + Quantus | 70 % | 70 % | 24 % |
+| NEB + PRL | 50 % (default) | 55 % | 47 % |
+
+This is how NEB is dual mined after its hard fork (block 30420). Every NEB job needs the card now, so the old
+switches `--neb-tess-only` and `--prl-neb-tess-autoswitch` are replaced by `--dual-split` in a pair. The rate lines
+of the two coins go up and down as they take turns; judge by the average over a few minutes or by the pool.
+
+**Pairs with MCA (MCA + Quantus, MCA + NEB, MCA + PRL)** divide the card's memory and run at the same time.
 
 **Without the option** the miner uses a default for the pair:
 
 | Pair | Default | Why |
 |---|---|---|
 | MCA + Quantus | MCA 75 %, Quantus the rest | Quantus needs almost no card memory, MCA needs a lot |
+| Quantus + NEB, NEB + PRL, PRL + Quantus | half each | the coins take turns |
 | MCA + NEB | half each | both need card memory |
 | MCA + PRL | half each | both need card memory |
 
@@ -139,17 +157,14 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 
 **Good to know.**
 
-- `--dual-split` works for pairs with MCA. For other pairs the miner stops with a message.
 - NEB needs about 8 to 10 GB of card memory for its tables. The table was measured on a 32 GB card. On a card with
   16 GB or less give MCA a smaller share (`--dual-split 30` with MCA first) and check that NEB reaches a normal rate.
 - `--dual-mca-vram <percent>` is the same setting written from MCA's side (MCA's share whatever the order).
   Use one of the two, not both.
 - `--dual-neb-batch <nonces>` limits NEB's batches in a pair. Beside MCA you do not need it: NEB runs with its
   normal batches there, which is faster.
-- NEB hard fork (block 30420): the switches that gave NEB the card only for TESS blocks (`--neb-tess-only`,
-  `--prl-neb-tess-autoswitch`) have no TESS-only blocks left. With MCA as the second coin the miner then mines
-  both coins together and `--dual-split` divides the card. With PRL or Quantus as the second coin NEB keeps the
-  card: remove the switch option and use a pair with MCA, or one coin per card.
+- NEB hard fork (block 30420): there are no TESS-only blocks any more. In a pair the options `--neb-tess-only` and
+  `--prl-neb-tess-autoswitch` now do the same as no option: the two coins share the card by `--dual-split`.
 
 ## Useful options
 

@@ -1,9 +1,8 @@
 #!/bin/bash
 # Suprminer: DUAL: Quantus + NEB on one card (NVIDIA cards)
-# The card mines Quantus and switches completely to NEB for every NEB TESS block, then back.
+# The two coins take turns on the card, half of the time each unless you say otherwise.
+# Add --dual-split 70 to give Quantus (the first coin) 70 % of the card, or --dual-split 30 to give NEB more.
 # The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake.
-# From the NEB hard fork (block 30420, about 9 December 2026) NEB needs the card for every block: the switch
-# turns itself off and NEB keeps the card.
 #
 # 1. Replace the addresses below with your own. 2. Save. 3. Run: ./start-dual-quantus-neb.sh
 QUANTUS_WALLET="YOUR_QUANTUS_WALLET_ADDRESS"
@@ -20,4 +19,4 @@ if [ "$NEB_WALLET" = "YOUR_NEB_WALLET_ADDRESS" ]; then
     exit 64
 fi
 
-exec ./suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u "$QUANTUS_WALLET.$WORKER" -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu "$NEB_WALLET.$WORKER" -pp x --neb-tess-only "$@"
+exec ./suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u "$QUANTUS_WALLET.$WORKER" -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu "$NEB_WALLET.$WORKER" -pp x "$@"

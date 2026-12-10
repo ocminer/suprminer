@@ -3,10 +3,9 @@ setlocal
 cd /d "%~dp0"
 
 REM Suprminer: DUAL: Quantus + NEB on one card (NVIDIA cards)
-REM The card mines Quantus and switches completely to NEB for every NEB TESS block, then back.
+REM The two coins take turns on the card, half of the time each unless you say otherwise.
+REM Add --dual-split 70 to give Quantus (the first coin) 70 % of the card, or --dual-split 30 to give NEB more.
 REM The SECOND coin takes -aa / -oo / -uu / -pp (two letters). Writing -u twice is the usual mistake.
-REM From the NEB hard fork (block 30420, about 9 December 2026) NEB needs the card for every block: the switch
-REM turns itself off and NEB keeps the card.
 REM
 REM 1. Replace the addresses below with your own. 2. Save. 3. Double-click this file.
 set "QUANTUS_WALLET=YOUR_QUANTUS_WALLET_ADDRESS"
@@ -29,7 +28,7 @@ if not exist "%~dp0suprminer-neptune.exe" (
     exit /b 66
 )
 
-"%~dp0suprminer-neptune.exe" -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u %QUANTUS_WALLET%.%WORKER% -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu %NEB_WALLET%.%WORKER% -pp x --neb-tess-only
+"%~dp0suprminer-neptune.exe" -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u %QUANTUS_WALLET%.%WORKER% -p x -aa neb -oo stratum+tcp://neb.suprnova.cc:7804 -uu %NEB_WALLET%.%WORKER% -pp x
 set "MINER_EXIT=%ERRORLEVEL%"
 echo.
 echo Miner stopped. See EXAMPLES.md in this folder for all start files and options.
