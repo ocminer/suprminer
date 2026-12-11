@@ -182,7 +182,47 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.86 · NEB faster again on RTX 50, NOID joins dual mining
+## New in v1.9.87 · NEB far faster on heavy models, faster Quantus on RTX 30 and RTX 40, PRL FP8 for the revised testnet
+
+**NEB (`-a neb`) is far faster on heavy models.** The NEB rate follows the models of the current block: a new model
+starts heavy and gets lighter block by block. On the heavy and middle models v1.9.87 does much more work per second;
+on light models it gains a little. Measured with the release binaries on the same card at its full board power, both
+versions on the same recorded blocks:
+
+| GPU | Model of the block | v1.9.86 | v1.9.87 | Gain |
+|---|---|---:|---:|---:|
+| RTX 5090, 600 W | heaviest | 257 MH/s | **366 MH/s** | +42 % |
+| RTX 5090, 600 W | heavy | 317 MH/s | **446 MH/s** | +41 % |
+| RTX 5090, 600 W | middle | 384 MH/s | **552 MH/s** | +44 % |
+| RTX 5090, 600 W | light | 1,550 MH/s | **1,579 MH/s** | +2 % |
+| RTX 5080, 400 W | heaviest | 142 MH/s | **222 MH/s** | +56 % |
+| RTX 5080, 400 W | heavy | 180 MH/s | **277 MH/s** | +54 % |
+| RTX 5080, 400 W | middle | 217 MH/s | **337 MH/s** | +55 % |
+| RTX 5080, 400 W | light | 856 MH/s | **860 MH/s** | +0.5 % |
+| RTX 4070 Ti SUPER, 285 W | heaviest | 111 MH/s | **123 MH/s** | +10 % |
+
+On the easy models of the live chain the release binary showed 2.06 GH/s on an RTX 5090, 1.18 GH/s on an RTX 5080 and
+0.99 GH/s on an RTX 5070 Ti during the tests.
+
+**Quantus (`-a quantus`) is faster on RTX 30 and RTX 40.** Our pool, release binaries, full board power:
+
+| GPU | v1.9.86 | v1.9.87 | Gain |
+|---|---:|---:|---:|
+| RTX 4070 Ti SUPER, 285 W | 655 MH/s | **721 MH/s** | +10 % |
+| RTX 3070, 250 W | 300 MH/s | **349 MH/s** | +16 % |
+
+RTX 50 cards mine Quantus at their v1.9.86 rates: RTX 5090 1,854 MH/s, RTX 5080 1,031 MH/s, RTX 5070 Ti 843 MH/s.
+
+**PRL.** PRL FP8 follows the revised Pearl testnet rules: Pearl v1.6.2 changed the FP8 (certificate V4) proof rules on
+its testnets, and this release checks its shares under the rules the testnet uses now (RTX 5090: 347 TH/s on
+`prl-test.suprnova.cc:3390`, 66 shares accepted, none rejected). Use this version on FP8 test pools. On today's
+scheme (`-a prl` on the main pool) the RTX 5090 gains a little: 432 → 439 TH/s.
+
+MCA, NOID, dual mining and AMD are unchanged against v1.9.86. The figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.87)
+
+## v1.9.86 · NEB faster again on RTX 50, NOID joins dual mining
 
 **NEB (`-a neb`) is faster again on RTX 50 cards.** Measured with the release binaries on the same card at its full
 board power, both versions on the same sequence of jobs:
