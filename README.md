@@ -182,7 +182,19 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.89 · MCA faster on AMD: Radeon VII class +21 %, RX 7900 XTX and RX 7600 XT +3 %
+## New in v1.9.90 · Fix for AMD cards on Windows that were listed twice
+
+**Fix for AMD cards on Windows.** On Windows systems with Microsoft's "OpenCL and OpenGL Compatibility Pack" installed,
+every card appeared a second time in the miner (shown with the vendor "Microsoft"), and MCA stopped at the start with
+`InvalidBitWidth: Invalid bit width in input: 128`. The miner now uses only the device of the card's own driver. This
+applies to MCA, Quantus and SHA3T on AMD. If you were affected, update; nothing changes in your command line.
+
+Everything else is as in v1.9.89, including the faster MCA on AMD cards (Radeon VII / Instinct MI50 3,700 H/s,
+RX 7900 XTX 12,302 H/s, RX 9070 XT 7,261 H/s, RX 7600 XT 4,840 H/s in the built-in benchmark).
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.90)
+
+## v1.9.89 · MCA faster on AMD: Radeon VII class +21 %, RX 7900 XTX and RX 7600 XT +3 %
 
 **MCA (`-a mca`) is faster on AMD cards.** Measured with the release binaries of both versions on the same card,
 built-in benchmark, Linux, stock settings:
