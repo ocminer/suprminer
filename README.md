@@ -182,7 +182,34 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.90 · Fix for AMD cards on Windows that were listed twice
+## New in v1.9.91 · Quantus far faster on AMD: RX 7900 XTX +28 %, RX 9070 XT +27 %, and it starts again on the current AMD driver
+
+**Quantus (`-a quantus`) is far faster on AMD cards.** Measured with the release binaries of both versions on the same
+card, on the pool, Linux, stock settings:
+
+| GPU | v1.9.90 | v1.9.91 | Gain |
+|---|---:|---:|---:|
+| RX 7900 XTX | 263 MH/s | **336 MH/s** | +28 % |
+| RX 9070 XT | 201 MH/s | **256 MH/s** | +27 % |
+| RX 7600 XT | did not start ¹ | **107 MH/s** | |
+| Radeon VII / Instinct MI50 | did not start ¹ | **160 MH/s** | |
+
+¹ **Fix for the current AMD Linux driver.** With the AMD OpenCL driver of ROCm 6.4 (driver version 3649) Quantus stopped
+at the start with `Quantus OpenCL rejected hash < target`. It starts and mines there again, on every card.
+
+If a card or a driver cannot run the faster code, the miner continues in compatibility mode by itself. On the pool the
+release binary ran all four test cards without a rejected share. Take the AMD package (`opencl` in its name on HiveOS,
+mmpOS and SMOS); nothing changes in your command line:
+
+```
+./suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_WALLET_ADDRESS.rig1 -p x
+```
+
+NVIDIA cards and every other coin (NEB, MCA, PRL, PRL FP8, NOID) and dual mining are unchanged against v1.9.90.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.91)
+
+## v1.9.90 · Fix for AMD cards on Windows that were listed twice
 
 **Fix for AMD cards on Windows.** On Windows systems with Microsoft's "OpenCL and OpenGL Compatibility Pack" installed,
 every card appeared a second time in the miner (shown with the vendor "Microsoft"), and MCA stopped at the start with
