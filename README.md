@@ -182,7 +182,31 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.87 · NEB far faster on heavy models, faster Quantus on RTX 30 and RTX 40, PRL FP8 for the revised testnet
+## New in v1.9.88 · Quantus faster on the smaller RTX 50 cards, on RTX PRO 6000 and on CMP 170HX / A100
+
+**Quantus (`-a quantus`) is faster on every RTX 50 card.** Until now the RTX 5090, RTX 5080 and RTX 5070 Ti were ahead of
+the rest of the family. From this version the RTX 5070, RTX 5060 Ti, RTX 5060, the mobile RTX 50 cards and the
+RTX PRO 6000 run at the same level. Measured on our pool with an RTX 5070 Ti in the configuration of those cards,
+full board power:
+
+| GPU | v1.9.87 | v1.9.88 | Gain |
+|---|---:|---:|---:|
+| RTX 50 card in the configuration of RTX 5070 / 5060 Ti / 5060 (measured on an RTX 5070 Ti, 350 W) | 721 MH/s | **843 MH/s** | +17 % |
+
+RTX 5090, RTX 5080 and RTX 5070 Ti keep their rates (release binary on our pool: 1,886 MH/s, 1,032 MH/s and 843 MH/s),
+and so do RTX 40 and RTX 30 (RTX 4070 Ti SUPER 722 MH/s, RTX 3070 348 MH/s).
+
+**Quantus is faster on CMP 170HX and the other cards of its class (A100, A30).** Measured on our pool on a CMP 170HX,
+both versions on the same card: **+17 %**.
+
+**PRL (`-a prl`).** The RTX 5070, RTX 5060 Ti, RTX 5060 and the other RTX 50 cards now mine PRL the way the RTX 5090,
+RTX 5080 and RTX 5070 Ti do since v1.9.83, where it brought +3 to +5 % at lower power draw.
+
+NEB, MCA, NOID, dual mining and AMD are unchanged against v1.9.87. The figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.88)
+
+## v1.9.87 · NEB far faster on heavy models, faster Quantus on RTX 30 and RTX 40, PRL FP8 for the revised testnet
 
 **NEB (`-a neb`) is far faster on heavy models.** The NEB rate follows the models of the current block: a new model
 starts heavy and gets lighter block by block. On the heavy and middle models v1.9.87 does much more work per second;
