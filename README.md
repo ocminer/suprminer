@@ -182,7 +182,43 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.91 · Quantus far faster on AMD: RX 7900 XTX +28 %, RX 9070 XT +27 %, and it starts again on the current AMD driver
+## New in v1.9.92 · NEB up to 16 % faster on heavy models (RTX 50), PRL a little faster on RTX 30 / RTX 40
+
+**NEB (`-a neb`) is faster on the heavy models.** On NEB your hashrate follows the model of the block: a new model
+starts heavy and gets lighter block by block. v1.9.92 is faster where it used to be slowest. Measured with the release
+binaries of both versions on the same card and the same recorded mainnet blocks, Linux, full board power:
+
+| GPU | Model | v1.9.91 | v1.9.92 | Gain |
+|---|---|---:|---:|---:|
+| RTX 5090 | heaviest | 350 MH/s | **405 MH/s** | +16 % |
+| RTX 5080 | heaviest | 217 MH/s | **247 MH/s** | +14 % |
+| RTX 5070 Ti | heaviest | 181 MH/s | **208 MH/s** | +15 % |
+| RTX 5090 | heavy | 446 MH/s | **454 MH/s** | +2 % |
+| RTX 5080 | heavy | 277 MH/s | **279 MH/s** | +1 % |
+
+On middle and light models v1.9.92 runs at the level of v1.9.91 or slightly above it; on a light model the RTX 5090
+reaches 1.61 GH/s, the RTX 5080 0.86 GH/s and the RTX 5070 Ti 0.72 GH/s. Every
+share is checked on the CPU before it is sent; the gates on the pool ran without a rejected share. Nothing changes in
+your command line:
+
+```
+./suprminer-neptune -a neb -o stratum+tcp://neb.suprnova.cc:7804 -u YOUR_NEB_WALLET_ADDRESS.rig1 -p x
+```
+
+**PRL, today's scheme (`-a prlold`), is a little faster on RTX 30 and RTX 40 cards on Linux:** RTX 3070 83.0 → 83.7 TH/s, RTX 4070 Ti SUPER
+178.3 → 180.3 TH/s, release binaries of both versions on the same card, on the pool.
+
+**Quantus on AMD:** more Radeon models now take the faster code that v1.9.91 brought to the RX 7900, RX 9070 and
+RX 7600 classes and to the Radeon VII. A card or a driver that cannot run it continues in compatibility mode by itself.
+
+Quantus on NVIDIA, MCA, PRL FP8, NOID and dual mining are unchanged against v1.9.91.
+
+The Windows packages contain the same NEB kernels; the figures were measured on Linux, and the PRL change is in the
+Linux packages.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.92)
+
+## v1.9.91 · Quantus far faster on AMD: RX 7900 XTX +28 %, RX 9070 XT +27 %, and it starts again on the current AMD driver
 
 **Quantus (`-a quantus`) is far faster on AMD cards.** Measured with the release binaries of both versions on the same
 card, on the pool, Linux, stock settings:
