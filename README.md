@@ -182,7 +182,32 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.92 · NEB up to 16 % faster on heavy models (RTX 50), PRL a little faster on RTX 30 / RTX 40
+## New in v1.9.93 · Quantus faster on RTX 30 and RTX 40: RTX 3070 +3.0 %, RTX 4070 Ti SUPER +3.1 %
+
+**Quantus (`-a quantus`) is faster on RTX 30 and RTX 40 cards.** Measured with the release binaries of both versions on
+the same card, on our pool, Linux, full board power:
+
+| GPU | v1.9.92 | v1.9.93 | Gain |
+|---|---:|---:|---:|
+| RTX 3070 (250 W) | 347.8 MH/s | **358.3 MH/s** | +3.0 % |
+| RTX 4070 Ti SUPER (285 W) | 721.8 MH/s | **744.4 MH/s** | +3.1 % |
+| RTX 5070 Ti (300 W) | 842.9 MH/s | **846.9 MH/s** | +0.5 % |
+
+Every share is checked on the CPU before it is sent; the gates on the pool ran without a rejected share. Nothing
+changes in your command line:
+
+```
+./suprminer-neptune -a quantus -o stratum+tcp://quantus.suprnova.cc:7071 -u YOUR_QUANTUS_WALLET_ADDRESS.rig1 -p x
+```
+
+The other RTX 50 cards run Quantus at the level of v1.9.92. NEB, PRL, PRL FP8, MCA, NOID, dual mining and all AMD
+packages are unchanged against v1.9.92.
+
+The Windows packages contain the same Quantus kernels; the figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.93)
+
+## v1.9.92 · NEB up to 16 % faster on heavy models (RTX 50), PRL a little faster on RTX 30 / RTX 40
 
 **NEB (`-a neb`) is faster on the heavy models.** On NEB your hashrate follows the model of the block: a new model
 starts heavy and gets lighter block by block. v1.9.92 is faster where it used to be slowest. Measured with the release
