@@ -182,7 +182,32 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.96 · Tenrai (TRAI) mining on NVIDIA cards: `-a tenrai`
+## New in v1.9.97 · NEB on AMD cards: full speed on the network's current models
+
+**Required update for NEB (`-a neb`) on AMD cards.** The models the NEB network trains since 15 December need
+v1.9.97 on AMD cards: earlier versions do not reach these speeds on them. Measured with the release binary on our pool
+on 15 December, Linux, full board power:
+
+| GPU | NEB with v1.9.97 |
+|---|---:|
+| RX 7900 XTX | **603 MH/s** |
+| RX 9070 XT | **458 MH/s** |
+| RX 7600 XT | **183 MH/s** |
+| Instinct MI50 | **162 MH/s** |
+
+Every share is checked on the CPU before it is sent. Nothing changes in your command line:
+
+```
+./suprminer-neptune -a neb -o stratum+tcp://neb.suprnova.cc:7804 -u YOUR_NEB_ADDRESS.rig1 -p x
+```
+
+NVIDIA cards and all other algorithms (Tenrai, NOID, Quantus, PRL, PRL FP8, MCA) are unchanged against v1.9.96.
+
+The Windows AMD package contains the same change; the figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.97)
+
+## v1.9.96 · Tenrai (TRAI) mining on NVIDIA cards: `-a tenrai`
 
 **New algorithm: Tenrai / TenQ (`-a tenrai`, also `-a trai` or `-a tenq`)** for NVIDIA cards, in the Linux, HiveOS,
 mmpOS, SMOS, Docker and Windows NVIDIA packages.
