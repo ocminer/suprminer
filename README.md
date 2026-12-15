@@ -182,7 +182,37 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.95 · NOID faster on RTX 30, RTX 40 and RTX 50: RTX 5090 +3.8 %, RTX 4070 Ti SUPER +2.8 %
+## New in v1.9.96 · Tenrai (TRAI) mining on NVIDIA cards: `-a tenrai`
+
+**New algorithm: Tenrai / TenQ (`-a tenrai`, also `-a trai` or `-a tenq`)** for NVIDIA cards, in the Linux, HiveOS,
+mmpOS, SMOS, Docker and Windows NVIDIA packages.
+
+```
+./suprminer-neptune -a tenrai -o stratum+tls://trai.suprnova.cc:8686 -u YOUR_TRAI_ADDRESS.rig1 -p x
+```
+
+- Pool: `stratum+tls://trai.suprnova.cc:8686` or `stratum2+tls://trai.suprnova.cc:8686` (encrypted),
+  `stratum+tcp://trai.suprnova.cc:8684` (plain).
+- All NVIDIA cards of a rig mine in one process, each with its own nonce range; `-d 0,2` selects cards.
+- Every find is checked on the CPU before it is sent.
+- Memory: about 4 GB free on the card (on 8 GB cards nothing else may run on it) and about 2 GB of system memory per
+  card; on rigs with little system memory add `--tenrai-light-verify`.
+
+Tested with the release binaries on RTX 5090, RTX 5080, RTX 5070 Ti, RTX 5060 Ti, RTX 4070 Ti SUPER and RTX 3070 on
+our pool: about 220,000 shares accepted, no hardware error, three cards in one process included. Speed figures follow
+once the network has started: before the start, the pool's difficulty limits every card.
+
+Known limit: if the pool rejects shares of one card ("Above the share target") while the miner shows `HW:0` for it,
+that card's memory is likely unstable; lower its memory overclock.
+
+NOID, NEB, Quantus, PRL, PRL FP8, MCA and all AMD packages are unchanged against v1.9.95.
+
+The Windows package contains the same Tenrai code; it was built and passed the automatic tests, but was not run on
+Windows hardware.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.96)
+
+## v1.9.95 · NOID faster on RTX 30, RTX 40 and RTX 50: RTX 5090 +3.8 %, RTX 4070 Ti SUPER +2.8 %
 
 **NOID (`-a noid`) is faster on RTX 30, RTX 40 and RTX 50 cards.** Measured with the release binaries of both versions
 on the same card, on our pool, Linux, full board power:
