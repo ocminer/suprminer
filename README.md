@@ -182,7 +182,39 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.93 · Quantus faster on RTX 30 and RTX 40: RTX 3070 +3.0 %, RTX 4070 Ti SUPER +3.1 %
+## New in v1.9.94 · NEB faster on RTX 30: RTX 3070 +7 to +10 %; RTX 50 a little faster
+
+**NEB (`-a neb`) is faster, most of all on RTX 30 cards.** On NEB your hashrate follows the model of the block: a new
+model starts heavy and gets lighter block by block. Measured with the release binaries of both versions on the same card
+and the same recorded mainnet blocks of 15 December (a light, a typical and a heavy model), Linux, full board power:
+
+| GPU | Model | v1.9.93 | v1.9.94 | Gain |
+|---|---|---:|---:|---:|
+| RTX 3070 | light | 548 MH/s | **606 MH/s** | +10.5 % |
+| RTX 3070 | typical | 446 MH/s | **486 MH/s** | +9.1 % |
+| RTX 3070 | heavy | 189 MH/s | **201 MH/s** | +6.7 % |
+| RTX 5060 Ti | typical | 501 MH/s | **508 MH/s** | +1.3 % |
+| RTX 5070 Ti | typical | 1.091 GH/s | **1.097 GH/s** | +0.6 % |
+| RTX 5080 | typical | 1.348 GH/s | **1.357 GH/s** | +0.6 % |
+| RTX 5090 | typical | 2.645 GH/s | **2.664 GH/s** | +0.7 % |
+
+On the light and the heavy model the RTX 50 cards gain +0.3 to +0.8 % as well; on the light model the RTX 5090 reaches
+3.31 GH/s, the RTX 5080 1.69 GH/s, the RTX 5070 Ti 1.36 GH/s and the RTX 5060 Ti 0.63 GH/s. The RTX 4070 Ti SUPER runs
+at the level of v1.9.93 (0.90 GH/s on the typical model). Every share is checked on the CPU before it is sent; on the
+pool the gates ran on all these cards without a rejected share, three cards in one process included. Nothing changes in
+your command line:
+
+```
+./suprminer-neptune -a neb -o stratum+tcp://neb.suprnova.cc:7804 -u YOUR_NEB_WALLET_ADDRESS.rig1 -p x
+```
+
+Quantus, PRL, PRL FP8, MCA, NOID, dual mining and all AMD packages are unchanged against v1.9.93.
+
+The Windows packages contain the same NEB kernels; the figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.94)
+
+## v1.9.93 · Quantus faster on RTX 30 and RTX 40: RTX 3070 +3.0 %, RTX 4070 Ti SUPER +3.1 %
 
 **Quantus (`-a quantus`) is faster on RTX 30 and RTX 40 cards.** Measured with the release binaries of both versions on
 the same card, on our pool, Linux, full board power:
