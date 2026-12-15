@@ -182,7 +182,36 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.94 · NEB faster on RTX 30: RTX 3070 +7 to +10 %; RTX 50 a little faster
+## New in v1.9.95 · NOID faster on RTX 30, RTX 40 and RTX 50: RTX 5090 +3.8 %, RTX 4070 Ti SUPER +2.8 %
+
+**NOID (`-a noid`) is faster on RTX 30, RTX 40 and RTX 50 cards.** Measured with the release binaries of both versions
+on the same card, on our pool, Linux, full board power:
+
+| GPU | v1.9.94 | v1.9.95 | Gain |
+|---|---:|---:|---:|
+| RTX 5090 (600 W) | 276.7 MH/s | **287.2 MH/s** | +3.8 % |
+| RTX 5080 (400 W) | 145.8 MH/s | **147.6 MH/s** | +1.2 % |
+| RTX 5070 Ti (300 W) | 118.2 MH/s | **119.5 MH/s** | +1.1 % |
+| RTX 5060 Ti (180 W) | 54.6 MH/s | **56.0 MH/s** | +2.7 % |
+| RTX 4070 Ti SUPER (285 W) | 108.4 MH/s | **111.4 MH/s** | +2.8 % |
+| RTX 3070 (240 W) | 49.4 MH/s | **50.5 MH/s** | +2.2 % |
+
+The RTX 5080 and the RTX 5070 Ti also draw about 20 W less at the new speed (379 instead of 400 W, 268 instead of
+287 W). Every share is checked on the CPU before it is sent; on the pool the gates ran on all these cards without a
+rejected NOID share, two cards in one process and dual mining with NEB included. Nothing changes in your command line:
+
+```
+./suprminer-neptune -a noid -o stratum+tcp://noid.suprnova.cc:3337 -u YOUR_NOID_ADDRESS.rig1 -p x
+```
+
+GTX 16 / RTX 20 cards and the CMP 170HX run NOID as in v1.9.94. NEB, Quantus, PRL, PRL FP8, MCA and all AMD packages
+are unchanged against v1.9.94.
+
+The Windows packages contain the same NOID kernels; the figures were measured on Linux.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.95)
+
+## v1.9.94 · NEB faster on RTX 30: RTX 3070 +7 to +10 %; RTX 50 a little faster
 
 **NEB (`-a neb`) is faster, most of all on RTX 30 cards.** On NEB your hashrate follows the model of the block: a new
 model starts heavy and gets lighter block by block. Measured with the release binaries of both versions on the same card
