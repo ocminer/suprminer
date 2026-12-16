@@ -9,6 +9,7 @@ start it (Windows: double-click the `.bat`; Linux: `./start-<name>.sh`). The wor
 | PRL (Pearl) | `start-prl.bat` | `start-prl.sh` | NVIDIA |
 | Quantus | `start-quantus.bat` | `start-quantus.sh` | NVIDIA and AMD |
 | MCA | `start-mca.bat` | `start-mca.sh` | NVIDIA and AMD |
+| VIDI | `start-vidi.bat` | `start-vidi.sh` | NVIDIA and AMD |
 | DUAL: PRL + NEB on one card | `start-dual-prl-neb.bat` | `start-dual-prl-neb.sh` | NVIDIA |
 | DUAL: Quantus + NEB on one card | `start-dual-quantus-neb.bat` | `start-dual-quantus-neb.sh` | NVIDIA |
 | DUAL: MCA + PRL on one card | `start-dual-mca-prl.bat` | `start-dual-mca-prl.sh` | NVIDIA |
@@ -43,6 +44,14 @@ Replace the wallet addresses and set `rig1` to your worker name.
 ```
 ./suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_WALLET_ADDRESS.rig1 -p x
 ```
+
+**VIDI** (NVIDIA and AMD cards)
+
+```
+./suprminer-neptune -a vidi -o stratum+tcp://vidi.suprnova.cc:8422 -u YOUR_VIDI_WALLET_ADDRESS.rig1 -p x
+```
+
+Needs cards with at least 10 GB of memory (NVIDIA RTX 30 or newer, AMD RX 6000 or newer). The first start downloads the network's model once (8.7 GB) into the folder vidi-model; --vidi-model DIR puts it elsewhere.
 
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 

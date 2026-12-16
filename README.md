@@ -14,6 +14,7 @@ start it (Windows: double-click the `.bat`; Linux: `./start-<name>.sh`). The wor
 | PRL (Pearl) | `start-prl.bat` | `start-prl.sh` | NVIDIA |
 | Quantus | `start-quantus.bat` | `start-quantus.sh` | NVIDIA and AMD |
 | MCA | `start-mca.bat` | `start-mca.sh` | NVIDIA and AMD |
+| VIDI | `start-vidi.bat` | `start-vidi.sh` | NVIDIA and AMD |
 | DUAL: PRL + NEB on one card | `start-dual-prl-neb.bat` | `start-dual-prl-neb.sh` | NVIDIA |
 | DUAL: Quantus + NEB on one card | `start-dual-quantus-neb.bat` | `start-dual-quantus-neb.sh` | NVIDIA |
 | DUAL: MCA + PRL on one card | `start-dual-mca-prl.bat` | `start-dual-mca-prl.sh` | NVIDIA |
@@ -48,6 +49,14 @@ Replace the wallet addresses and set `rig1` to your worker name.
 ```
 ./suprminer-neptune -a mca -o stratum+tcp://mca.suprnova.cc:8494 -u YOUR_MCA_WALLET_ADDRESS.rig1 -p x
 ```
+
+**VIDI** (NVIDIA and AMD cards)
+
+```
+./suprminer-neptune -a vidi -o stratum+tcp://vidi.suprnova.cc:8422 -u YOUR_VIDI_WALLET_ADDRESS.rig1 -p x
+```
+
+Needs cards with at least 10 GB of memory (NVIDIA RTX 30 or newer, AMD RX 6000 or newer). The first start downloads the network's model once (8.7 GB) into the folder vidi-model; --vidi-model DIR puts it elsewhere.
 
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 
@@ -182,7 +191,49 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.97 · NEB on AMD cards: full speed on the network's current models
+## New in v1.9.98 · VIDI mining on NVIDIA and AMD cards: `-a vidi`
+
+**New algorithm: VIDI (`-a vidi`)** for NVIDIA and AMD cards, in the Linux, Windows, HiveOS, mmpOS, SMOS and Docker
+packages.
+
+```
+./suprminer-neptune -a vidi -o stratum+tcp://vidi.suprnova.cc:8422 -u YOUR_VIDI_ADDRESS.rig1 -p x
+```
+
+**The VIDI mainnet starts on 17 December 2026 at 12:00 UTC**, and our pool opens with it. Before that time nothing is paid;
+install the miner and let it download the model ahead of the start.
+
+Measured with the release binary on our pool on the VIDI test network, before the mainnet start, Linux, full board power. One
+unit is one complete VIDI work unit:
+
+| GPU | VIDI |
+|---|---:|
+| RTX 5090 | **3.4 units/s** |
+| RTX 5070 Ti | **1.9 units/s** |
+| RX 7900 XTX | **0.8 units/s** |
+| RX 9070 XT | **0.7 units/s** |
+| RX 7600 XT | **0.28 units/s** |
+| Instinct MI50 | **0.2 units/s** |
+
+- Pool: `stratum+tcp://vidi.suprnova.cc:8422`, encrypted `stratum+tls://vidi.suprnova.cc:8424`; SOLO
+  `stratum+tcp://vidi.suprnova.cc:8423`, encrypted `stratum+tls://vidi.suprnova.cc:8425`.
+- Cards: NVIDIA RTX 30 or newer, AMD RX 6000 or newer, each with **at least 10 GB of memory**. A smaller card in the rig is
+  named and left out, the others mine. Tested are the cards in the table and the RTX 5080.
+- The first start downloads the network's model once (8.7 GB, 8.2 GB on disk), checks every file and keeps it in the folder
+  `vidi-model` next to the miner. `--vidi-model DIR` puts it elsewhere, several rigs can share one folder on the network.
+- Docker and mining systems: point `--vidi-model` to a folder that survives an update (with Docker a mounted volume), otherwise
+  the model is downloaded again.
+- Before a card mines it computes the network's published test input and must get the published result bit for bit.
+- All cards of a rig mine in one process; `-d 0,2` selects cards.
+
+All other algorithms (NEB, Tenrai, NOID, Quantus, PRL, PRL FP8, MCA) are unchanged against v1.9.97.
+
+The Windows packages contain the same VIDI code; they were built and passed the automatic tests, but were not run on
+Windows hardware.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.98)
+
+## v1.9.97 · NEB on AMD cards: full speed on the network's current models
 
 **Required update for NEB (`-a neb`) on AMD cards.** The models the NEB network trains since 15 December need
 v1.9.97 on AMD cards: earlier versions do not reach these speeds on them. Measured with the release binary on our pool
