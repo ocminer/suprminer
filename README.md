@@ -191,7 +191,19 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.98 · VIDI mining on NVIDIA and AMD cards: `-a vidi`
+## New in v1.9.99 · Windows: AMD Radeon VII class cards mine NEB again
+
+- Windows with AMD cards: with Microsoft's "OpenCL and OpenGL Compatibility Pack" installed, every AMD card was listed
+  twice and NEB stopped with `Total Thread Group Shared Memory storage is 43204, exceeded 32768. Validation failed.`
+  That second entry is skipped now (as for MCA, Quantus and SHA3T since v1.9.90).
+- Radeon VII / Instinct MI50 class cards on Windows: NEB no longer prepares work that does not fit the smaller local
+  memory the Windows driver gives these cards.
+
+All other algorithms and Linux are unchanged against v1.9.98.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.99)
+
+## v1.9.98 · VIDI mining on NVIDIA and AMD cards: `-a vidi`
 
 **New algorithm: VIDI (`-a vidi`)** for NVIDIA and AMD cards, in the Linux, Windows, HiveOS, mmpOS, SMOS and Docker
 packages.
