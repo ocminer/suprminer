@@ -199,8 +199,6 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 |---|---:|---:|---:|
 | RTX 5090 | 3.45 units/s | **8.9 units/s** | **2.6x** |
 
-- Several work units run on the card at once; the miner picks the number from the card's free memory.
-- After a new block the miner drops the old work at once.
 - If VIDI misbehaves on your card, `VIDI_BATCH=0` goes back to the previous way.
 
 **NEB (`-a neb`)**
