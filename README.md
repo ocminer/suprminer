@@ -191,7 +191,28 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.99 · Windows: AMD Radeon VII class cards mine NEB again
+## New in v1.9.100 · Tenrai MAINNET: required update for `-a tenrai`
+
+**The Tenrai mainnet is live, and only v1.9.100 mines it.** Every earlier Suprminer version was made for the pre-launch chain
+and stops with `the server serves another chain than Tenrai mainnet`. Please update if you mine Tenrai (TRAI).
+
+```
+./suprminer-neptune -a tenrai -o stratum+tls://trai.suprnova.cc:8686 -u YOUR_TRAI_ADDRESS.rig1 -p x
+```
+
+Running on our own rigs on the mainnet since 06:55 UTC: RTX 5090 11.5 MH/s, RTX 5080 6.3, RTX 5070 Ti 5.7, RTX 5060 Ti 2.9,
+RTX 3070 2.8, 0 rejected shares.
+
+- Balances of the pre-launch chain do not carry over. Use an address of a wallet whose recovery words you have.
+- Tenrai needs an NVIDIA card with about 4 GB of free memory. On rigs with little system memory add `--tenrai-light-verify`.
+- **The start screen of this build still shows v1.9.99.** To get you mining quickly, the files are the v1.9.99 programs with the
+  mainnet setting corrected.
+
+All other algorithms are unchanged against v1.9.99: if you do not mine Tenrai, there is no need to update.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.100)
+
+## v1.9.99 · Windows: AMD Radeon VII class cards mine NEB again
 
 - Windows with AMD cards: with Microsoft's "OpenCL and OpenGL Compatibility Pack" installed, every AMD card was listed
   twice and NEB stopped with `Total Thread Group Shared Memory storage is 43204, exceeded 32768. Validation failed.`
