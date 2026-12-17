@@ -191,7 +191,36 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.100 · Tenrai MAINNET: required update for `-a tenrai`
+## New in v1.9.101 · Tenrai (TRAI) up to 12 % faster
+
+**Tenrai (`-a tenrai`) is faster on every card we measured.** Same card, v1.9.100 and v1.9.101, Linux, stock clocks:
+
+| GPU | v1.9.100 | v1.9.101 | Gain |
+|---|---:|---:|---:|
+| RTX PRO 6000 | 10.71 MH/s | **12.0 MH/s** | **+12 %** |
+| RTX 5090 | 11.84 MH/s | **12.8 MH/s** | **+8 %** |
+| RTX 5080 | 6.30 MH/s | **6.9 MH/s** | **+9 %** |
+| RTX 3070 | 2.81 MH/s | **2.99 MH/s** | **+6 %** |
+
+```
+./suprminer-neptune -a tenrai -o stratum+tls://trai.suprnova.cc:8686 -u YOUR_TRAI_ADDRESS.rig1 -p x
+```
+
+- Nothing to set: the miner measures each card at the start and uses the fastest setting for it.
+- A card in a fast PCIe slot gains the most. The miner uses up to 128 MB of system memory per card for this.
+- **Fixed: "dataset item 0 differs from the CPU derivation".** A card that calculates its mining data wrongly at the start now does it
+  again; if that does not help, the CPU calculates the data, which can take a few minutes. Every card of a rig is checked now. If a
+  card is still refused, please send us the log: it names the card and the driver.
+- The start screen shows the right version again.
+- The AMD packages now say clearly that Tenrai needs the NVIDIA package.
+
+All other algorithms (VIDI, NEB, NOID, Quantus, PRL, PRL FP8, MCA) are unchanged against v1.9.100.
+
+Not tested on real hardware: RTX 20 and RTX 40 cards, and the Windows packages.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.101)
+
+## v1.9.100 · Tenrai MAINNET: required update for `-a tenrai`
 
 **The Tenrai mainnet is live, and only v1.9.100 mines it.** Every earlier Suprminer version was made for the pre-launch chain
 and stops with `the server serves another chain than Tenrai mainnet`. Please update if you mine Tenrai (TRAI).
