@@ -191,7 +191,48 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.101 · Tenrai (TRAI) up to 12 % faster
+## New in v1.9.102 · Tenrai (TRAI) on AMD cards, up to 7 % faster on NVIDIA
+
+**New: Tenrai (`-a tenrai`) on AMD cards.** Measured on Linux, stock clocks:
+
+| GPU | Tenrai |
+|---|---:|
+| RX 7900 XTX | **5.9 MH/s** |
+| RX 9070 XT | **4.3 MH/s** |
+| Instinct MI50 | **2.4 MH/s** |
+| RX 7600 XT | **1.8 MH/s** |
+
+**Faster again on NVIDIA.** Same card, v1.9.101 and v1.9.102, Linux, stock clocks:
+
+| GPU | v1.9.101 | v1.9.102 | Gain |
+|---|---:|---:|---:|
+| RTX 5090 | 12.8 MH/s | **13.5 MH/s** | **+6 %** |
+| RTX PRO 6000 | 11.9 MH/s | **12.7 MH/s** | **+7 %** |
+| RTX 5080 | 6.9 MH/s | **7.2 MH/s** | **+5 %** |
+| RTX 5060 Ti | 3.19 MH/s | **3.27 MH/s** | **+3 %** |
+| RTX 3070 | 2.98 MH/s | **3.16 MH/s** | **+6 %** |
+
+New in the table: RTX 4070 Ti SUPER **4.9 MH/s**.
+
+```
+./suprminer-neptune -a tenrai -o stratum+tls://trai.suprnova.cc:8686 -u YOUR_TRAI_ADDRESS.rig1 -p x
+```
+
+- Nothing to set: the miner measures each card at the start and uses the fastest setting for it.
+- **"dataset item 0 differs from the CPU derivation":** if a card calculates its mining data wrongly, the miner now switches to a second
+  way of calculating it, and only then to the CPU. With several cards the CPU does this work once for all of them. If a card is still
+  refused, please send us the log.
+- Start files for Tenrai are in the packages: `start-tenrai.bat` (Windows) and `start-tenrai.sh` (Linux).
+- Tenrai shows power and temperature of the right card in rigs with several cards.
+- VIDI: after a new block the miner drops the old work at once.
+
+The GPU code of NEB, NOID, Quantus, PRL, PRL FP8, MCA and VIDI is unchanged.
+
+Not tested on real hardware: RTX 20 cards, RX 6000 cards and the Windows packages.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.102)
+
+## v1.9.101 · Tenrai (TRAI) up to 12 % faster
 
 **Tenrai (`-a tenrai`) is faster on every card we measured.** Same card, v1.9.100 and v1.9.101, Linux, stock clocks:
 
@@ -2197,6 +2238,7 @@ GPUs. Stop with Ctrl+C. Use `--help` for all supported options.
 | `sha256mem` | `fairchain`, `fair` | Fairchain — memory-hard sha256mem | NVIDIA |
 | `noid` | `parano1d`, `poseidon2b` | NOID / Parano1d — Poseidon2b over GF(2¹²⁸) | NVIDIA sm_80 / sm_86 / sm_89 / sm_90 / sm_120; experimental sm_75 (GTX 16xx / RTX 20xx) |
 | `npt` | `neptune`, `neptune-cash` | Neptune Cash — HardforkDelta PoW, negotiated suffix search | NVIDIA sm_80+ (RTX 30xx, CMP 170HX, RTX 40xx/50xx, A100/H100, RTX PRO 6000) |
+| `tenrai` | `trai`, `tenq` | Tenrai — TenQ | NVIDIA sm_75+ / AMD OpenCL |
 | `neb` | `nebcoin`, `pot` | NEB 1.0.1 — KEP1 Kepler/TESS proof-of-training | NVIDIA sm_75+ / AMD OpenCL |
 | `svy` | `solvyren`, `smw`, `mx10` | Solvyren — SMW-16/2048 v1 | NVIDIA RTX 30 / 40 / 50 series and CMP 170HX |
 
