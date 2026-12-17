@@ -191,7 +191,31 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.102 · Tenrai (TRAI) on AMD cards, up to 7 % faster on NVIDIA
+## New in v1.9.103 · VIDI 2.6x faster on RTX 50, NEB faster on AMD
+
+**VIDI (`-a vidi`) is much faster on RTX 50 cards.** Same card, v1.9.102 and v1.9.103, our pool, Linux, stock clocks:
+
+| GPU | v1.9.102 | v1.9.103 | Gain |
+|---|---:|---:|---:|
+| RTX 5090 | 3.45 units/s | **8.9 units/s** | **2.6x** |
+
+- Several work units run on the card at once; the miner picks the number from the card's free memory.
+- After a new block the miner drops the old work at once.
+- If VIDI misbehaves on your card, `VIDI_BATCH=0` goes back to the previous way.
+
+**NEB (`-a neb`)**
+- AMD, same card and recorded network jobs, v1.9.102 and v1.9.103: Instinct MI50 **+22 %**, RX 7900 XTX **+9 %**, RX 9070 XT **+8 %**, RX 7600 XT **+2 %**.
+- RTX 5080 and RTX 5090: much shorter start-up and faster switch to a new network model.
+
+**mmpOS:** the package starts the installed miner correctly and carries the name of the AMD package that mmpOS expects.
+
+Tenrai, NOID, Quantus, PRL, PRL FP8 and MCA are unchanged.
+
+Not tested on real hardware: the new VIDI way on RTX 30 / 40 cards and on cards with 10 to 16 GB, and the Windows packages.
+
+[Release notes and downloads](https://github.com/ocminer/suprminer/releases/tag/v1.9.103)
+
+## v1.9.102 · Tenrai (TRAI) on AMD cards, up to 7 % faster on NVIDIA
 
 **New: Tenrai (`-a tenrai`) on AMD cards.** Measured on Linux, stock clocks:
 
