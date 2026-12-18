@@ -191,7 +191,38 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.103 · VIDI 2.6x faster on RTX 50, NEB faster on AMD
+## New in v1.9.104 · VIDI +13 % on the RTX 5090, Tenrai faster on AMD and NVIDIA, mmpOS stats fixed
+
+**VIDI (`-a vidi`)**, same card, v1.9.103 and v1.9.104, our pool, Linux, stock clocks:
+
+| GPU | v1.9.103 | v1.9.104 | Gain |
+|---|---:|---:|---:|
+| RTX 5090 | 9.1 units/s | **10.3 units/s** | **+13 %** |
+
+- Much quicker start on PCs with older processors (on our 4-core test PC: 42 s → 12 s to the first work).
+
+**Tenrai (`-a tenrai`)**, same card, v1.9.103 and v1.9.104, our pool, Linux, stock clocks:
+
+| GPU | v1.9.103 | v1.9.104 | Gain |
+|---|---:|---:|---:|
+| Instinct MI50 | 2.56 MH/s | **2.82 MH/s** | **+10 %** |
+| RX 7600 XT | 1.77 MH/s | **1.85 MH/s** | **+4 %** |
+| RX 7900 XTX | 5.84 MH/s | **6.08 MH/s** | **+4 %** |
+| RX 9070 XT | 4.33 MH/s | **4.40 MH/s** | **+2 %** |
+| RTX 3070 | 3.14 MH/s | **3.21 MH/s** | **+2 %** |
+| RTX 5060 Ti | 3.25 MH/s | **3.32 MH/s** | **+2 %** |
+| RTX 5090 | 13.42 MH/s | **13.52 MH/s** | **+0.7 %** |
+
+- NVIDIA cards reach full speed sooner after the start.
+- Windows: fix for Tenrai on Radeon VII and Instinct MI50.
+
+**mmpOS:** the dashboard shows speed and shares for every card again, on NVIDIA and AMD; the package starts with mmpOS's own settings.
+
+NEB, NOID, Quantus, PRL, PRL FP8 and MCA are unchanged.
+
+Not tested on real hardware: the Windows packages.
+
+## v1.9.103 · VIDI 2.6x faster on RTX 50, NEB faster on AMD
 
 **VIDI (`-a vidi`) is much faster on RTX 50 cards.** Same card, v1.9.102 and v1.9.103, our pool, Linux, stock clocks:
 
