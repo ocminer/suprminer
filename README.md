@@ -191,7 +191,26 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.104 · VIDI +13 % on the RTX 5090, Tenrai faster on AMD and NVIDIA, mmpOS stats fixed
+## New in v1.9.105 · Tenrai answers new jobs faster on NVIDIA, mmpOS takes every coin name
+
+**Tenrai (`-a tenrai`) on NVIDIA cards:** after every new job from the pool, the miner switches over sooner, so fewer results arrive late. Same card, v1.9.104 and v1.9.105, recorded pool jobs, Linux:
+
+| GPU | Results of a new job reach the pool | Latest result of an old job after the switch |
+|---|---:|---:|
+| RTX 5060 Ti | **174 ms earlier** | 344 ms → **5 ms** |
+| RTX 5080 | **143 ms earlier** | 208 ms → **2 ms** |
+| RTX 3070 | **82 ms earlier** | 174 ms → **4 ms** |
+
+- The first result after the start arrives about 0.35 s sooner on the RTX 5080.
+- Steady speed stays as in v1.9.104 (RTX 5090 13.5, RTX 5080 7.2, RTX 5060 Ti 3.3 MH/s).
+
+**mmpOS:** the package accepts every coin name in the mmpOS settings (TRAI, VIDI, NEB, QUANTUS, NOID, PRL, MCA and more) and uses TLS by itself when a Suprnova TLS port is set (for example `trai.suprnova.cc:8686`).
+
+AMD cards, VIDI, NEB, NOID, Quantus, PRL, PRL FP8 and MCA are unchanged.
+
+Not tested on real hardware: the Windows packages.
+
+## v1.9.104 · VIDI +13 % on the RTX 5090, Tenrai faster on AMD and NVIDIA, mmpOS stats fixed
 
 **VIDI (`-a vidi`)**, same card, v1.9.103 and v1.9.104, our pool, Linux, stock clocks:
 
