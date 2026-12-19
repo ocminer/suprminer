@@ -191,7 +191,22 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.106 · MCA up to +17 % on AMD, Quantus +19 % on Instinct MI50, Tenrai on Pascal cards
+## New in v1.9.107 · Tenrai (TRAI) faster on the RTX 5090, one pool connection per GPU
+
+Same card, v1.9.106 and v1.9.107, our pool, Linux, stock clocks:
+
+| GPU | Tenrai v1.9.106 | Tenrai v1.9.107 | Gain |
+|---|---:|---:|---:|
+| RTX 5090 | 12.6 MH/s | **13.0 MH/s** | **+3 %** |
+
+- Steadier speed on the RTX 5090 when the pool sends new jobs often.
+- Small speed-ups on AMD: RX 7900 XTX, RX 7600 XT, RX 9070 XT and Instinct MI50.
+- Tenrai now uses one pool connection per GPU by default and keeps up to six jobs ready per connection
+  (`--tenrai-standby N`). `--tenrai-conns N` (1 to 8) still opens more connections.
+
+All other algorithms are unchanged.
+
+## v1.9.106 · MCA up to +17 % on AMD, Quantus +19 % on Instinct MI50, Tenrai on Pascal cards
 
 Same card, v1.9.105 and v1.9.106, our pools, Linux, stock clocks:
 
