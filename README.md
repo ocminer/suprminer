@@ -191,7 +191,49 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.105 · Tenrai answers new jobs faster on NVIDIA, mmpOS takes every coin name
+## New in v1.9.106 · MCA up to +17 % on AMD, Quantus +19 % on Instinct MI50, Tenrai on Pascal cards
+
+Same card, v1.9.105 and v1.9.106, our pools, Linux, stock clocks:
+
+**MCA (`-a mca`)**
+
+| GPU | v1.9.105 | v1.9.106 | Gain |
+|---|---:|---:|---:|
+| RX 9070 XT | 7,320 H/s | **8,533 H/s** | **+17 %** |
+| RX 7900 XTX | 12,001 H/s | **13,035 H/s** | **+9 %** |
+| RTX 5080 | 20,267 H/s | **20,639 H/s** | **+1.8 %** |
+| RTX 5060 Ti | 9,553 H/s | **9,718 H/s** | **+1.7 %** |
+| Instinct MI50 | 3,596 H/s | **3,655 H/s** | **+1.6 %** |
+
+- The first MCA share arrives much sooner after the start (RTX 5080: about 16 s → 9 s).
+
+**Quantus (`-a quantus`)**
+
+| GPU | v1.9.105 | v1.9.106 | Gain |
+|---|---:|---:|---:|
+| Instinct MI50 | 146 MH/s | **174 MH/s** | **+19 %** |
+| RTX 5080 | 974 MH/s | **997 MH/s** | **+2.3 %** |
+| RX 9070 XT | 255 MH/s | **258 MH/s** | **+1.3 %** |
+
+**Tenrai (`-a tenrai`)**
+
+| GPU | v1.9.105 | v1.9.106 | Gain |
+|---|---:|---:|---:|
+| RX 7600 XT | 1.85 MH/s | **1.90 MH/s** | **+2.7 %** |
+| RX 7900 XTX | 6.09 MH/s | **6.21 MH/s** | **+1.9 %** |
+| RX 9070 XT | 4.40 MH/s | **4.49 MH/s** | **+1.9 %** |
+
+- New: Pascal cards (GTX 10 series, sm_60 / sm_61) mine Tenrai.
+- CMP 170HX: own Tenrai path, about 6.6 MH/s on our card.
+- RTX 40 cards with 66 SMs start Tenrai sooner.
+
+**NOID:** shorter start on the RTX 5080.
+
+VIDI, NEB, PRL and PRL FP8 are unchanged.
+
+Not tested on real hardware: the Windows packages.
+
+## v1.9.105 · Tenrai answers new jobs faster on NVIDIA, mmpOS takes every coin name
 
 **Tenrai (`-a tenrai`) on NVIDIA cards:** after every new job from the pool, the miner switches over sooner, so fewer results arrive late. Same card, v1.9.104 and v1.9.105, recorded pool jobs, Linux:
 
