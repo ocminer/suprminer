@@ -191,7 +191,22 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.107 · Tenrai (TRAI) faster on the RTX 5090, one pool connection per GPU
+## New in v1.9.108 · Tenrai (TRAI) +6 % on the A100, clear message when the NVIDIA driver is too old
+
+Same card, v1.9.107 and v1.9.108, our pool, Linux, stock clocks:
+
+| GPU | Tenrai v1.9.107 | Tenrai v1.9.108 | Gain |
+|---|---:|---:|---:|
+| A100 80GB PCIe | 8.6 MH/s | **9.1 MH/s** | **+6 %** |
+
+- Tenrai is faster on the A100; the A30 takes the same path.
+- When the NVIDIA driver is too old, the miner now says so and names the installed driver and the one it needs.
+  Before, it reported that no GPU was found.
+- The NVIDIA packages need NVIDIA driver 580 or newer (610 or newer recommended), on Windows and Linux.
+
+All other algorithms are unchanged.
+
+## v1.9.107 · Tenrai (TRAI) faster on the RTX 5090, one pool connection per GPU
 
 Same card, v1.9.106 and v1.9.107, our pool, Linux, stock clocks:
 
@@ -2343,6 +2358,10 @@ Replace each placeholder with your own payout address and worker name:
 # SVY (Solvyren) — port 8484, or stratum+ssl on 8485
 ./suprminer-neptune -a svy -o stratum+tcp://svy.suprnova.cc:8484 -u YOUR_SVY_ADDRESS.rig1 -p x
 ```
+
+**NVIDIA driver.** The NVIDIA packages need NVIDIA driver 580 or newer (610 or newer recommended), on Windows and
+Linux. With an older driver the cards are still listed and monitored, but mining does not start; the miner then names
+the installed driver and the one it needs.
 
 On Windows, use `.\suprminer-neptune.exe` in PowerShell. Add `-d 0,1` to select
 GPUs. Stop with Ctrl+C. Use `--help` for all supported options.
