@@ -15,6 +15,8 @@ start it (Windows: double-click the `.bat`; Linux: `./start-<name>.sh`). The wor
 | Quantus | `start-quantus.bat` | `start-quantus.sh` | NVIDIA and AMD |
 | MCA | `start-mca.bat` | `start-mca.sh` | NVIDIA and AMD |
 | VIDI | `start-vidi.bat` | `start-vidi.sh` | NVIDIA and AMD |
+| Tenrai | `start-tenrai.bat` | `start-tenrai.sh` | NVIDIA and AMD |
+| PowMachina (POWM) | `start-powm.bat` | `start-powm.sh` | NVIDIA and AMD |
 | DUAL: PRL + NEB on one card | `start-dual-prl-neb.bat` | `start-dual-prl-neb.sh` | NVIDIA |
 | DUAL: Quantus + NEB on one card | `start-dual-quantus-neb.bat` | `start-dual-quantus-neb.sh` | NVIDIA |
 | DUAL: MCA + PRL on one card | `start-dual-mca-prl.bat` | `start-dual-mca-prl.sh` | NVIDIA |
@@ -57,6 +59,22 @@ Replace the wallet addresses and set `rig1` to your worker name.
 ```
 
 Needs cards with at least 10 GB of memory (NVIDIA RTX 30 or newer, AMD RX 6000 or newer). The first start downloads the network's model once (8.7 GB) into the folder vidi-model; --vidi-model DIR puts it elsewhere.
+
+**Tenrai** (NVIDIA and AMD cards)
+
+```
+./suprminer-neptune -a tenrai -o stratum2+tls://trai.suprnova.cc:8686 -u YOUR_TENRAI_WALLET_ADDRESS.rig1 -p x
+```
+
+The NVIDIA package also supports Pascal cards such as the GTX 1080 Ti. Use the same command. The 2 GiB dataset needs additional free video memory for mining.
+
+**PowMachina (POWM)** (NVIDIA and AMD cards)
+
+```
+./suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_WALLET_ADDRESS.rig1 -p x
+```
+
+This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it. The dataset takes about 1 GB of video memory per card.
 
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 
@@ -191,7 +209,29 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.109 · Tenrai (TRAI) faster on RTX 50 and RTX 30, full speed again after a slow spell
+## New in v1.9.110 · PowMachina (POWM) GPU mining on NVIDIA and AMD
+
+New coin: **PowMachina (POWM)**, GPU lane, `-a powm`. Our pool, Linux, stock clocks:
+
+| NVIDIA | POWM | AMD | POWM |
+|---|---:|---|---:|
+| RTX 5090 | **1.78 MH/s** | RX 7900 XTX | **0.80 MH/s** |
+| A100 80GB | **1.60 MH/s** | RX 9070 XT | **0.64 MH/s** |
+| RTX 5080 | **0.93 MH/s** | RX 7600 XT | **0.24 MH/s** |
+| RTX 5070 Ti | **0.84 MH/s** | | |
+| RTX 4070 Ti SUPER | **0.64 MH/s** | | |
+| RTX 5060 Ti | **0.42 MH/s** | | |
+| RTX 3070 | **0.40 MH/s** | | |
+
+- Start: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
+  (or put your address into `start-powm.sh` / `start-powm.bat`).
+- This mines PowMachina's GPU lane. The coin's CPU lane is mined with our
+  [cpuminer-opt-supr](https://github.com/ocminer/cpuminer-opt-supr/releases/latest) (`-a rx/powm`), which can run beside it.
+- Every card needs about 1 GB of video memory for the dataset.
+
+All other algorithms are unchanged.
+
+## v1.9.109 · Tenrai (TRAI) faster on RTX 50 and RTX 30, full speed again after a slow spell
 
 Same card, v1.9.108 and v1.9.109, our pool, Linux, stock clocks:
 
