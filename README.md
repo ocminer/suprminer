@@ -209,7 +209,33 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.110 · PowMachina (POWM) GPU mining on NVIDIA and AMD
+## New in v1.9.111 · PowMachina (POWM) faster on NVIDIA and AMD
+
+PowMachina (POWM) is faster on NVIDIA and AMD. Our pool, Linux, stock clocks, v1.9.110 -> v1.9.111:
+
+| Card | v1.9.110 | v1.9.111 | |
+|---|---:|---:|---:|
+| Instinct MI50 / Radeon VII | 0.31 MH/s | **0.49 MH/s** | +58 % |
+| RX 7900 XTX | 0.80 MH/s | **0.90 MH/s** | +12 % |
+| A100 80GB | 1.60 MH/s | **1.69 MH/s** | +5 % |
+| RTX PRO 6000 | 1.67 MH/s | **1.72 MH/s** | +3 % |
+| RX 7600 XT | 0.254 MH/s | **0.262 MH/s** | +3 % |
+| RTX 5080 | 0.925 MH/s | **0.937 MH/s** | +1.3 % |
+| RTX 5070 Ti | 0.844 MH/s | **0.853 MH/s** | +1.1 % |
+| RTX 5060 Ti | 0.419 MH/s | **0.424 MH/s** | +1.2 % |
+| RTX 5090 | 1.78 MH/s | **1.80 MH/s** | +1 % |
+
+- The gain on RTX cards depends on the system; the figures are from our rigs. RX 9070 XT is unchanged (0.64 MH/s).
+- The first start of a card takes about a minute longer: the miner measures the card once and keeps the result, so every
+  later start is ready within seconds. After changing clocks, slot or driver, start once with the environment variable
+  `POWM_RETUNE=1`.
+- Start as before: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
+
+All other algorithms are unchanged.
+
+Not tested by us on real hardware: the Windows packages, RTX 20 and GTX 10 cards. POWM cannot be part of a dual-mining pair yet.
+
+## v1.9.110 · PowMachina (POWM) GPU mining on NVIDIA and AMD
 
 New coin: **PowMachina (POWM)**, GPU lane, `-a powm`. Our pool, Linux, stock clocks:
 
