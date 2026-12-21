@@ -191,7 +191,26 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.108 · Tenrai (TRAI) +6 % on the A100, clear message when the NVIDIA driver is too old
+## New in v1.9.109 · Tenrai (TRAI) faster on RTX 50 and RTX 30, full speed again after a slow spell
+
+Same card, v1.9.108 and v1.9.109, our pool, Linux, stock clocks:
+
+| GPU | Tenrai v1.9.108 | Tenrai v1.9.109 | Gain |
+|---|---:|---:|---:|
+| RTX 5080 (x1 riser) | 7.05 MH/s | **7.15 MH/s** | **+1.4 %** |
+| RTX 5080 | 7.21 MH/s | **7.26 MH/s** | **+0.7 %** |
+| RTX 5070 Ti | 6.58 MH/s | **6.63 MH/s** | **+0.7 %** |
+| RTX 5060 Ti | 3.31 MH/s | **3.33 MH/s** | **+0.6 %** |
+| RTX 3070 (x1 riser) | 3.19 MH/s | **3.20 MH/s** | **+0.3 %** |
+
+- Tenrai is faster on RTX 50 and RTX 30 cards, most on cards that sit on x1 risers. The RTX 5090 keeps its speed.
+- Tenrai returns to full speed by itself after a card was slowed for a while (power limit, clock cap, heat).
+  Before, the miner could stay up to 10 % slower until it was restarted.
+- RTX 20 cards get their own Tenrai kernel image, and 6 GB RTX 20 cards keep enough card memory free.
+
+All other algorithms are unchanged.
+
+## v1.9.108 · Tenrai (TRAI) +6 % on the A100, clear message when the NVIDIA driver is too old
 
 Same card, v1.9.107 and v1.9.108, our pool, Linux, stock clocks:
 
