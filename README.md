@@ -209,7 +209,20 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.111 · PowMachina (POWM) faster on NVIDIA and AMD
+## New in v1.9.112 · Tenrai (TRAI) on Volta cards (CMP 100-210, Tesla V100)
+
+Tenrai (TRAI) now starts on NVIDIA Volta cards: CMP 100-210, Tesla V100, TITAN V. With v1.9.111 these cards stopped at the
+start with `initialization failed (CUDA 209)`.
+
+- We have no Volta card in our own rigs, so this release was not run on one by us. If your CMP 100-210 or V100 still does not
+  start, or you want to share its hashrate, tell us in our Discord.
+- Start as before: `suprminer-neptune -a tenrai -o stratum2+tls://trai.suprnova.cc:8686 -u YOUR_TRAI_ADDRESS.rig1 -p x`
+
+Everything else is unchanged against v1.9.111, including the PowMachina (POWM) speeds of that version.
+
+Not tested by us on real hardware: Volta cards, the Windows packages, RTX 20 cards.
+
+## v1.9.111 · PowMachina (POWM) faster on NVIDIA and AMD
 
 PowMachina (POWM) is faster on NVIDIA and AMD. Our pool, Linux, stock clocks, v1.9.110 -> v1.9.111:
 
