@@ -74,7 +74,7 @@ The NVIDIA package also supports Pascal cards such as the GTX 1080 Ti. Use the s
 ./suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_WALLET_ADDRESS.rig1 -p x
 ```
 
-This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it. The dataset takes about 1 GB of video memory per card.
+This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it. POWM takes about 1.3 GB of video memory per card.
 
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 
@@ -209,7 +209,33 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.113 · PowMachina (POWM) faster on AMD
+## New in v1.9.114 · PowMachina (POWM) up to 64 % faster on NVIDIA
+
+PowMachina (POWM) is much faster on NVIDIA cards. Release files of both versions on the same card, our pool, Linux, stock
+clocks, 0 rejected shares:
+
+| Card | v1.9.113 | v1.9.114 | |
+|---|---:|---:|---:|
+| RTX 5090 | 1.78 MH/s | **2.85 MH/s** | +60 % |
+| RTX 5080 | 0.93 MH/s | **1.49 MH/s** | +60 % |
+| RTX 5070 Ti | 0.84 MH/s | **1.25 MH/s** | +49 % |
+| RTX 4070 Ti SUPER | 0.64 MH/s | **1.05 MH/s** | +64 % |
+| RTX 5060 Ti | 0.42 MH/s | **0.65 MH/s** | +55 % |
+| RTX 3070 | 0.40 MH/s | **0.59 MH/s** | +47 % |
+
+- No overclock is needed for these rates and the miner does not change any clock.
+- POWM now uses the whole card: expect it at its power limit, where it drew clearly less before. `--power-limit` caps the
+  power if you want the card cooler; the miner then measures itself again at the next start.
+- The first start with this version measures the card for about half a minute, later starts are ready at once.
+- POWM now takes about 1.3 GB of video memory (1 GB before).
+- Start as before: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
+
+Everything else is unchanged against v1.9.113: POWM on AMD and all other algorithms.
+
+Not tested by us on real hardware with this version: the Windows packages, RTX 20 cards, data-centre cards (A100, H100,
+RTX PRO 6000). GTX 10 and Volta cards keep their previous POWM speed.
+
+## v1.9.113 · PowMachina (POWM) faster on AMD
 
 PowMachina (POWM) is faster on AMD cards. Release files of both versions on the same card, our pool, Linux, stock clocks,
 0 rejected shares:
