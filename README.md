@@ -74,7 +74,7 @@ The NVIDIA package also supports Pascal cards such as the GTX 1080 Ti. Use the s
 ./suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_WALLET_ADDRESS.rig1 -p x
 ```
 
-This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it. POWM takes about 1.3 GB of video memory per card.
+This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it.
 
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 
@@ -227,7 +227,6 @@ clocks, 0 rejected shares:
 - Expect the card at its power limit with POWM. `--power-limit` caps the power if you want the card cooler; the miner
   then measures itself again at the next start.
 - The first start with this version measures the card for about half a minute, later starts are ready at once.
-- POWM needs about 1.3 GB of free video memory per card.
 - Start as before: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
 
 Everything else is unchanged against v1.9.113: POWM on AMD and all other algorithms.
