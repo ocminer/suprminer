@@ -209,7 +209,47 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.114 · PowMachina (POWM) up to 64 % faster on NVIDIA
+## New in v1.9.115 · PowMachina (POWM) up to 31 % faster again on NVIDIA, up to 46 % on AMD
+
+PowMachina (POWM) is much faster again, on NVIDIA and on AMD. Release files of both versions on the same card, our pool, Linux, stock
+clocks, 0 rejected shares:
+
+| Card | v1.9.114 | v1.9.115 | |
+|---|---:|---:|---:|
+| RTX 5090 | 2.85 MH/s | **3.59 MH/s** | +26 % |
+| RTX PRO 6000 | 2.82 MH/s | **3.48 MH/s** | +23 % |
+| RTX 5080 | 1.49 MH/s | **1.86 MH/s** | +25 % |
+| A100 80GB | 1.69 MH/s | **1.80 MH/s** | +7 % |
+| RTX 5070 Ti | 1.25 MH/s | **1.64 MH/s** | +31 % |
+| RTX 4070 Ti SUPER | 1.05 MH/s | **1.22 MH/s** | +16 % |
+| RTX 5060 Ti | 0.65 MH/s | **0.83 MH/s** | +28 % |
+| RTX 3070 | 0.59 MH/s | **0.74 MH/s** | +25 % |
+| RX 7900 XTX | 0.95 MH/s | **1.18 MH/s** | +24 % |
+| RX 9070 XT | 0.65 MH/s | **0.79 MH/s** | +22 % |
+| RX 7600 XT | 0.28 MH/s | **0.41 MH/s** | +46 % |
+| Instinct MI50 | 0.70 MH/s | **0.71 MH/s** | |
+
+Also faster in this version:
+
+- **Mercatura (MCA) on AMD:** RX 7900 XTX 12.7 -> **14.9 kH/s** (+18 %), RX 9070 XT 8.7 -> **12.3 kH/s** (+42 %), RX 7600 XT 4.84 -> **5.14 kH/s** (+6 %).
+- **Tenrai (TRAI) on data-centre cards:** A100 80GB 8.9 -> **9.5 MH/s** (+7 %); H100 and H200 about +12 % (14.8 -> 16.6 MH/s on an H100, measured with a development build).
+- **Quantus on AMD:** a few percent on the RX 7600 XT (108.5 -> 111.3 MH/s) and the Instinct MI50.
+- More Radeon models (RX 5000, RX 6000, RX 7700 / 7800, RX 9060) now take the tuned AMD paths for POWM, MCA, Quantus and Tenrai.
+
+Good to know:
+
+- No overclock is needed for these rates and the miner does not change any clock.
+- POWM measures the card at its first start with this version (half a minute to a minute and a half, depending on the card); later
+  starts are ready at once, now on AMD too.
+- Fixed: POWM on NVIDIA could stay at a lower speed on later starts after one start under unusual conditions.
+- Start as before: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
+
+Everything else is unchanged against v1.9.114.
+
+Not tested by us on real hardware with this version: the Windows packages, RTX 20 cards, H100 / H200, CMP 170HX, and the Radeon
+models named in the last point above. The RTX PRO 6000 row was measured with a build of the same code before the release files existed.
+
+## v1.9.114 · PowMachina (POWM) up to 64 % faster on NVIDIA
 
 PowMachina (POWM) is much faster on NVIDIA cards. Release files of both versions on the same card, our pool, Linux, stock
 clocks, 0 rejected shares:
