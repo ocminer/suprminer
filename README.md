@@ -224,10 +224,10 @@ clocks, 0 rejected shares:
 | RTX 3070 | 0.40 MH/s | **0.59 MH/s** | +47 % |
 
 - No overclock is needed for these rates and the miner does not change any clock.
-- POWM now uses the whole card: expect it at its power limit, where it drew clearly less before. `--power-limit` caps the
-  power if you want the card cooler; the miner then measures itself again at the next start.
+- Expect the card at its power limit with POWM. `--power-limit` caps the power if you want the card cooler; the miner
+  then measures itself again at the next start.
 - The first start with this version measures the card for about half a minute, later starts are ready at once.
-- POWM now takes about 1.3 GB of video memory (1 GB before).
+- POWM needs about 1.3 GB of free video memory per card.
 - Start as before: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
 
 Everything else is unchanged against v1.9.113: POWM on AMD and all other algorithms.
