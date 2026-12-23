@@ -209,7 +209,43 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.115 · PowMachina (POWM) up to 31 % faster again on NVIDIA, up to 46 % on AMD
+## New in v1.9.116 · PowMachina (POWM) up to 4 % faster again on RTX 50 and RTX 30 cards, first start in seconds
+
+PowMachina (POWM) is a few percent faster again on RTX 50 and RTX 30 cards, and the first start is much shorter. Release files of both
+versions on the same card, our pool, Linux, stock clocks and power limits, 0 rejected shares:
+
+| Card | v1.9.115 | v1.9.116 | |
+|---|---:|---:|---:|
+| RTX 5090 | 3.57 MH/s | **3.70 MH/s** | +4 % |
+| RTX 5080 | 1.90 MH/s | **1.96 MH/s** | +3 % |
+| A100 80GB | 1.81 MH/s | **1.81 MH/s** |  |
+| RTX 5070 Ti | 1.63 MH/s | **1.69 MH/s** | +3 % |
+| RTX 4070 Ti SUPER | 1.21 MH/s | **1.21 MH/s** |  |
+| RTX 5060 Ti | 0.83 MH/s | **0.86 MH/s** | +4 % |
+| RTX 3070 | 0.75 MH/s | **0.77 MH/s** | +3 % |
+
+Also new in this version:
+
+- **POWM starts mining sooner on RTX 50 cards:** the first start with this version takes about 8 seconds on these cards (it was
+  35 to 45 seconds); later starts are ready in about 2 seconds.
+- **POWM shows the right card's temperature and power** on rigs where the driver numbers the cards differently from the miner.
+- **Windows, AMD cards:** POWM now shows temperature and power, and the start on rigs with many Radeon cards is more robust (one card
+  after the other prepares its program; a card that would wait too long starts with the standard path instead of standing still).
+
+Good to know:
+
+- No overclock is needed for these rates and the miner does not change any clock.
+- The miner picks the faster of two ways to run POWM for each card at the first start; nothing has to be set. Where the new way is
+  not faster (RTX 40 cards, the A100, a card that is shared with other work) the card keeps its v1.9.115 rate.
+- AMD cards mine POWM at the v1.9.115 rates (RX 7900 XTX 1.18 MH/s, RX 9070 XT 0.78 MH/s).
+- Start as before: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
+
+Everything else is unchanged against v1.9.115.
+
+Not tested by us on real hardware with this version: the Windows packages (including the two Windows points above), RTX 20 cards,
+H100 / H200, RTX PRO 6000, CMP 170HX, GTX 10 cards and the Radeon cards other than the two named above.
+
+## v1.9.115 · PowMachina (POWM) up to 31 % faster again on NVIDIA, up to 46 % on AMD
 
 PowMachina (POWM) is much faster again, on NVIDIA and on AMD. Release files of both versions on the same card, our pool, Linux, stock
 clocks, 0 rejected shares:
