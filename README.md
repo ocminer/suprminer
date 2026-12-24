@@ -209,7 +209,31 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.116 · PowMachina (POWM) up to 4 % faster again on RTX 50 and RTX 30 cards, first start in seconds
+## New in v1.9.117 · PowMachina (POWM) up to 28 % faster on GTX 10 cards, Tenrai (TRAI) more efficient on RTX 50
+
+PowMachina (POWM) is faster on GTX 10 cards. Release files of both versions on the same card, our pool, Linux, stock clocks and
+power limits, 0 rejected shares:
+
+| Card | v1.9.116 | v1.9.117 | |
+|---|---:|---:|---:|
+| GTX 1080 Ti | 0.32 MH/s | **0.41 MH/s** | +28 % |
+
+Good to know:
+
+- No overclock is needed for these rates and the miner does not change any clock.
+- The miner picks the faster way to run POWM for each card at the first start; nothing has to be set. A GTX 10 card that runs at a
+  lowered power limit keeps its v1.9.116 rate.
+- **Tenrai (TRAI) on RTX 50 cards and the RTX PRO 6000: improved efficiency**, and up to 0.8 % faster on cards that run into
+  their power or temperature limit. Rates at stock: RTX 5090 13.6 MH/s, RTX PRO 6000 12.9 MH/s, RTX 5080 7.2 MH/s,
+  RTX 5070 Ti 6.6 MH/s, RTX 5060 Ti 3.3 MH/s.
+- Start as before: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
+
+Everything else is unchanged against v1.9.116.
+
+Not tested by us on real hardware with this version: the Windows packages, Volta cards (CMP 100-210, Titan V), RTX 20 cards,
+H100 / H200 and CMP 170HX.
+
+## v1.9.116 · PowMachina (POWM) up to 4 % faster again on RTX 50 and RTX 30 cards, first start in seconds
 
 PowMachina (POWM) is a few percent faster again on RTX 50 and RTX 30 cards, and the first start is much shorter. Release files of both
 versions on the same card, our pool, Linux, stock clocks and power limits, 0 rejected shares:
