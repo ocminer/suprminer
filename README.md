@@ -218,7 +218,34 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.118 · QUBIQOIN (QBQ, KryptoHash) mining on NVIDIA and AMD
+## New in v1.9.119 · PowMachina (POWM) faster on NVIDIA and AMD
+
+PowMachina (POWM) is faster on NVIDIA and AMD. Release files of v1.9.118 and v1.9.119 on the same card, our pool, Linux,
+stock clocks and power limit, 0 rejected shares:
+
+| Card | v1.9.118 | v1.9.119 | Gain |
+|---|---:|---:|---:|
+| GTX 1080 Ti | 0.402 | 0.444 | **+10.5 %** |
+| A100 80GB PCIe | 1.798 | 1.852 | **+3.0 %** |
+| RTX 5060 Ti | 0.848 | 0.865 | **+2.1 %** |
+| RTX 5080 | 1.935 | 1.966 | **+1.6 %** |
+| RTX 5070 Ti | 1.621 | 1.645 | **+1.5 %** |
+| RTX 5090 | 3.178 | 3.217 | **+1.2 %** |
+| RTX 3070 | 0.771 | 0.773 | **+0.3 %** |
+| AMD RX 7900 XTX | 1.171 | 1.213 | **+3.6 %** |
+| AMD RX 9070 XT | 0.781 | 0.788 | **+1.0 %** |
+
+- The A100 is ready to mine within seconds of the first start instead of up to a minute and a half.
+- Job changes are picked up faster on NVIDIA, and the miner ends cleanly when it is stopped.
+- The RTX 5090 was measured while it shared the card with another service, so its rate reads below a dedicated card.
+- Start: `suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_ADDRESS.rig1 -p x`
+  (or put your address into `start-powm.sh` / `start-powm.bat`).
+
+Everything else is unchanged against v1.9.118, including QUBIQOIN (QBQ).
+
+Not tested by us on real hardware with this version: the Windows packages, RTX 20 and RTX 40 cards, Volta cards.
+
+## v1.9.118 · QUBIQOIN (QBQ, KryptoHash) mining on NVIDIA and AMD
 
 New coin: **QUBIQOIN (QBQ)**, algorithm KryptoHash, `-a qbq`, on NVIDIA and AMD cards. Rates of the release files on our pool, Linux,
 stock clocks, 0 rejected shares:
@@ -444,7 +471,6 @@ New coin: **PowMachina (POWM)**, GPU lane, `-a powm`. Our pool, Linux, stock clo
   (or put your address into `start-powm.sh` / `start-powm.bat`).
 - This mines PowMachina's GPU lane. The coin's CPU lane is mined with our
   [cpuminer-opt-supr](https://github.com/ocminer/cpuminer-opt-supr/releases/latest) (`-a rx/powm`), which can run beside it.
-- Every card needs about 1 GB of video memory for the dataset.
 
 All other algorithms are unchanged.
 
