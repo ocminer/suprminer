@@ -12,6 +12,7 @@ start it (Windows: double-click the `.bat`; Linux: `./start-<name>.sh`). The wor
 | VIDI | `start-vidi.bat` | `start-vidi.sh` | NVIDIA and AMD |
 | Tenrai | `start-tenrai.bat` | `start-tenrai.sh` | NVIDIA and AMD |
 | PowMachina (POWM) | `start-powm.bat` | `start-powm.sh` | NVIDIA and AMD |
+| QUBIQOIN (QBQ) | `start-qbq.bat` | `start-qbq.sh` | NVIDIA and AMD |
 | DUAL: PRL + NEB on one card | `start-dual-prl-neb.bat` | `start-dual-prl-neb.sh` | NVIDIA |
 | DUAL: Quantus + NEB on one card | `start-dual-quantus-neb.bat` | `start-dual-quantus-neb.sh` | NVIDIA |
 | DUAL: MCA + PRL on one card | `start-dual-mca-prl.bat` | `start-dual-mca-prl.sh` | NVIDIA |
@@ -69,7 +70,15 @@ The NVIDIA package also supports Pascal cards such as the GTX 1080 Ti. Use the s
 ./suprminer-neptune -a powm -o stratum+tcp://powm.suprnova.cc:7712 -u YOUR_POWM_WALLET_ADDRESS.rig1 -p x
 ```
 
-This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it. The dataset takes about 1 GB of video memory per card.
+This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it.
+
+**QUBIQOIN (QBQ)** (NVIDIA and AMD cards)
+
+```
+./suprminer-neptune -a qbq -o stratum+tcp://qbq.suprnova.cc:8984 -u YOUR_QBQ_WALLET_ADDRESS.rig1 -p x
+```
+
+Cards with 4 GB of memory or more. Solo mining: port 8985 instead of 8984.
 
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 

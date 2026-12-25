@@ -17,6 +17,7 @@ start it (Windows: double-click the `.bat`; Linux: `./start-<name>.sh`). The wor
 | VIDI | `start-vidi.bat` | `start-vidi.sh` | NVIDIA and AMD |
 | Tenrai | `start-tenrai.bat` | `start-tenrai.sh` | NVIDIA and AMD |
 | PowMachina (POWM) | `start-powm.bat` | `start-powm.sh` | NVIDIA and AMD |
+| QUBIQOIN (QBQ) | `start-qbq.bat` | `start-qbq.sh` | NVIDIA and AMD |
 | DUAL: PRL + NEB on one card | `start-dual-prl-neb.bat` | `start-dual-prl-neb.sh` | NVIDIA |
 | DUAL: Quantus + NEB on one card | `start-dual-quantus-neb.bat` | `start-dual-quantus-neb.sh` | NVIDIA |
 | DUAL: MCA + PRL on one card | `start-dual-mca-prl.bat` | `start-dual-mca-prl.sh` | NVIDIA |
@@ -75,6 +76,14 @@ The NVIDIA package also supports Pascal cards such as the GTX 1080 Ti. Use the s
 ```
 
 This mines PowMachina's GPU lane. The coin's CPU lane is mined with our cpuminer-opt-supr (-a rx/powm), which can run beside it.
+
+**QUBIQOIN (QBQ)** (NVIDIA and AMD cards)
+
+```
+./suprminer-neptune -a qbq -o stratum+tcp://qbq.suprnova.cc:8984 -u YOUR_QBQ_WALLET_ADDRESS.rig1 -p x
+```
+
+Cards with 4 GB of memory or more. Solo mining: port 8985 instead of 8984.
 
 **DUAL: PRL + NEB on one card** (NVIDIA cards)
 
@@ -209,7 +218,33 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.117 · PowMachina (POWM) up to 28 % faster on GTX 10 cards, Tenrai (TRAI) more efficient on RTX 50
+## New in v1.9.118 · QUBIQOIN (QBQ, KryptoHash) mining on NVIDIA and AMD
+
+New coin: **QUBIQOIN (QBQ)**, algorithm KryptoHash, `-a qbq`, on NVIDIA and AMD cards. Rates of the release files on our pool, Linux,
+stock clocks, 0 rejected shares:
+
+| NVIDIA | QBQ | AMD | QBQ |
+|---|---:|---|---:|
+| RTX 5090 | **217 MH/s** | RX 7900 XTX | **99.1 MH/s** |
+| RTX 5080 | **115 MH/s** | Radeon VII class (Instinct MI50) | **75.0 MH/s** |
+| RTX 5070 Ti | **106 MH/s** | RX 9070 XT | **37.9 MH/s** |
+| RTX 5060 Ti | **52.8 MH/s** | RX 7600 XT | **31.9 MH/s** |
+| RTX 3070 | **51.5 MH/s** |  |  |
+| GTX 1080 Ti | **32.5 MH/s** |  |  |
+
+- Start: `suprminer-neptune -a qbq -o stratum+tcp://qbq.suprnova.cc:8984 -u YOUR_QBQ_ADDRESS.rig1 -p x`
+  (or put your address into `start-qbq.sh` / `start-qbq.bat`). Your address starts with `qbq1`.
+- Other ports: 8983 for small cards, 8985 solo, 8986 with TLS (`stratum+ssl://`), 8987 solo with TLS.
+- Works on NVIDIA cards from the GTX 10 series on and on AMD Radeon cards, with 4 GB of memory or more. 0 % miner fee.
+- The miner checks its work against the CPU at the start and at every epoch, and checks every share before it is sent.
+- In the packages for HiveOS, mmpOS, SMOS and in the Docker images as well.
+
+Everything else is unchanged against v1.9.117.
+
+Not tested by us on real hardware with this version: the Windows packages, cards with less than 8 GB, RTX 20 and Volta cards.
+QBQ cannot be part of a dual-mining pair yet.
+
+## v1.9.117 · PowMachina (POWM) up to 28 % faster on GTX 10 cards, Tenrai (TRAI) more efficient on RTX 50
 
 PowMachina (POWM) is faster on GTX 10 cards. Release files of both versions on the same card, our pool, Linux, stock clocks and
 power limits, 0 rejected shares:
