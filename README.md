@@ -218,7 +218,33 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.119 · PowMachina (POWM) faster on NVIDIA and AMD
+## New in v1.9.120 · Total watts of the rig, Tenrai (TRAI) faster on AMD
+
+The status lines now show the power of the whole rig, and Tenrai (TRAI) is a little faster on AMD.
+
+- **Total watts:** with two or more cards, the total line ends with the sum of all cards, for example
+  `[Quantus] total 1724.673 MH/s | A:32 R:0 stale:0 | 837 W total (3 cards)`. Pearl (PRL) prints a line for the whole
+  rig every 30 seconds; Neptune (NPT) and Neptune Privacy (XNT) do the same when the API is on
+  (`--api`; HiveOS and mmpOS switch it on). It is the power of the graphics cards, not of the whole PC.
+- **Quantus on AMD (Linux):** every card now shows its temperature and watts. Before, they were missing or read 0,
+  also in the API.
+- **MCA on AMD (Linux):** the power reading now also works on the Instinct MI50 and other older cards.
+- **Tenrai on AMD:** release files of v1.9.119 and v1.9.120 on the same card, our pool, Linux, stock clocks and power limit,
+  0 rejected shares, MH/s:
+
+| Card | v1.9.119 | v1.9.120 | Gain |
+|---|---:|---:|---:|
+| AMD RX 7900 XTX | 6.228 | 6.277 | **+0.8 %** |
+| AMD RX 9070 XT | 4.511 | 4.537 | **+0.6 %** |
+| AMD RX 7600 XT | 1.908 | 1.923 | **+0.8 %** |
+| AMD Instinct MI50 | 3.104 | 3.143 | **+1.2 %** |
+
+Everything else mines at the speed of v1.9.119.
+
+Not tested by us on real hardware with this version: the Windows packages, RTX 20 and RTX 40 cards, Volta cards. On Windows
+with AMD cards, Quantus and MCA show no watts yet.
+
+## v1.9.119 · PowMachina (POWM) faster on NVIDIA and AMD
 
 PowMachina (POWM) is faster on NVIDIA and AMD. Release files of v1.9.118 and v1.9.119 on the same card, our pool, Linux,
 stock clocks and power limit, 0 rejected shares:
