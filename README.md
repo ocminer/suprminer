@@ -218,7 +218,76 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.9.120 · Total watts of the rig, Tenrai (TRAI) faster on AMD
+## New in v1.10.0 · Tenrai (TRAI) up to 17 % faster at a lowered core clock, Neptune (NPT) up to 54 % faster, SuprRigs link
+
+Tenrai (TRAI) and Neptune (NPT) are faster on NVIDIA, and your rigs can now show up in SuprRigs, our management software for mining rigs.
+
+- **Tenrai, every RTX 30, RTX 40 and RTX 50 card:** all cards of these generations now get the fast kernels, also models
+  that ran a slower one before, for example the RTX 5070, RTX 5060, RTX 3060 Ti, RTX 3080 and RTX 3090.
+- **Tenrai at a lowered core clock:** cards that run with a core clock cap to save power gain most. The miner adapts to the
+  card's clocks at the start and again while mining, about a minute after you change a setting.
+
+  Release files of v1.9.120 and v1.10.0 on the same card, our pool, Linux, 0 rejected shares, MH/s:
+
+| Card | Setting | v1.9.120 | v1.10.0 | Gain |
+|---|---|---:|---:|---:|
+| RTX 5060 Ti | core clock capped at 2,000 MHz | 2.827 | 3.309 | **+17.1 %** |
+| RTX 5080 | core clock capped at 2,000 MHz | 5.962 | 6.644 | **+11.4 %** |
+| RTX 5070 Ti | core clock capped at 2,200 MHz | 5.496 | 5.798 | **+5.5 %** |
+| RTX 3060 Ti | stock clocks | 2.853 | 2.977 | **+4.3 %** |
+
+  At stock clocks the RTX 5090, RTX 5080, RTX 5070 Ti, RTX 5060 Ti and RTX 3070 mine Tenrai at the speed of v1.9.120.
+
+- **Neptune (NPT):** the optimized search now also runs on RTX 40 cards and on A100 class cards. Every card checks it at
+  the start and keeps it when it is faster.
+
+  Release files of v1.9.120 and v1.10.0 on the same card, our pool, Linux, 0 rejected shares, MH/s:
+
+| Card | Setting | v1.9.120 | v1.10.0 | Gain |
+|---|---|---:|---:|---:|
+| A100 80 GB | stock clocks | 127.600 | 196.400 | **+53.9 %** |
+| RTX 4070 Ti SUPER | stock clocks | 170.850 | 207.490 | **+21.4 %** |
+
+- **The fast kernel for every card of a generation.** We went through all coins: a card model we never had on the bench now
+  gets the kernels of its generation. This reaches PowMachina on RTX 50, MCA and NEB on A100 / H100 class cards and
+  CMP 170HX, PRL (old scheme) on RTX 30 / RTX 40 workstation cards, NEB on the smaller RTX 50 cards, and Tenrai, MCA and
+  VIDI on AMD chips of the RX 7000 / RX 9000 families and the Instinct line that were not listed by name.
+- **AMD:** the cards show their sales name with the chip name behind it in PowMachina and QUBIQOIN.
+- **Clean stop under a service manager (Linux):** `systemctl stop` now ends the miner as Ctrl-C does.
+
+### Say hello to SuprRigs
+
+Running more than one rig? **SuprRigs** is our management software for mining rigs: one friendly page that shows you how all
+your machines are doing, with hash rate, shares, temperatures and power at a glance. From this version on, Suprminer can talk to it.
+
+It is made to be a polite guest in your home:
+
+- **It stays on your own network.** SuprRigs only announces itself on the local LAN, and the miner only answers there.
+  No SuprRigs in your network? Then nothing is sent, and there is nothing for you to do.
+- **It is read-only by default.** SuprRigs can look, but not touch. Starting, stopping or tuning a rig works only if you
+  allow it on that rig yourself with `--allow-master-control` and confirm it with a pairing code.
+- **Your wallet address is never sent.** SuprRigs sees the machine name, the worker name, the pool host and the card readings.
+
+Prefer to keep a rig to itself, or do you share the network with others? Add `--no-discover` and the miner does not look for SuprRigs.
+
+| Option | What it does |
+|---|---|
+| *(none)* | Looks for SuprRigs on the local network and reports to it, read-only. |
+| `--no-discover` | Do not look for SuprRigs. |
+| `--suprrigs-host HOST[:PORT]` | Report to the SuprRigs at this address, for example in another network of yours. |
+| `--allow-master-control` | Let your paired SuprRigs start and stop mining and apply card settings. The miner prints the pairing code at the first contact. |
+| `--idle` | Start without mining and wait to be started from SuprRigs. Needs `--allow-master-control`. |
+| `--master-relearn` | Forget the paired SuprRigs, for example after you reinstalled it. |
+
+On its own, the miner never changes clocks or power limits.
+
+Everything else mines at the speed of v1.9.120.
+
+Not tested by us on real hardware with this version: the Windows packages, RTX 20 and Volta cards, CMP 170HX, H100 / H200 and the
+newest data-centre Blackwell cards, AMD chips other than RX 7900 XTX, RX 9070 XT, RX 7600 XT and Instinct MI50, and the SuprRigs link on
+Windows (there a stop from SuprRigs ends the miner at once, and card settings are not applied).
+
+## v1.9.120 · Total watts of the rig, Tenrai (TRAI) faster on AMD
 
 The status lines now show the power of the whole rig, and Tenrai (TRAI) is a little faster on AMD.
 
