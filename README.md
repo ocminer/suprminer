@@ -218,7 +218,43 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.10.0 · Tenrai (TRAI) up to 17 % faster at a lowered core clock, Neptune (NPT) up to 54 % faster, SuprRigs link
+## New in v1.10.1 · Quantus up to 4 % faster on RTX 30 / RTX 40 / RTX 50, Xelis with more paid shares, Tenrai faster beside a CPU miner
+
+Quantus is faster on RTX 30, RTX 40 and RTX 50 cards, Xelis brings more of its hashrate home as paid shares, and Tenrai is
+faster on rigs that also mine on the CPU.
+
+- **Quantus, every RTX 30, RTX 40 and RTX 50 card:** faster on all cards of these generations, also on models we never had on
+  the bench.
+
+  Release files of v1.10.0 and v1.10.1 on the same card, our pool, Linux, stock, 0 rejected shares, MH/s:
+
+| Card | Setting | v1.10.0 | v1.10.1 | Gain |
+|---|---|---:|---:|---:|
+| RTX 5090 | stock clocks | 1956.0 | 2036.0 | **+4.1 %** |
+| RTX 5080 | stock clocks | 1016.2 | 1055.4 | **+3.9 %** |
+| RTX 5070 Ti | stock clocks | 852.7 | 884.6 | **+3.7 %** |
+| RTX 4070 Ti SUPER | stock clocks | 743.8 | 773.7 | **+4.0 %** |
+| RTX 3070 | stock clocks | 354.3 | 366.9 | **+3.6 %** |
+| RTX 3060 Ti | stock clocks | 303.5 | 313.2 | **+3.2 %** |
+
+- **Xelis:** much more of the hashrate now arrives at the pool as fresh, paid shares, on every card class. The rare shares a pool
+  refused as "low difficulty" are gone.
+
+- **Tenrai beside a CPU miner:** on a rig whose CPU is fully busy, for example with a CPU miner on all threads, Tenrai is
+  faster than before.
+
+  Release files of v1.10.0 and v1.10.1 on the same card with a CPU miner on all threads of the rig, our pool, Linux, MH/s:
+
+| Card | Setting | v1.10.0 | v1.10.1 | Gain |
+|---|---|---:|---:|---:|
+| RTX 3060 Ti | CPU miner on all 8 threads | 2.910 | 2.950 | **+1.4 %** |
+
+Everything else mines at the speed of v1.10.0. On its own, the miner never changes clocks or power limits.
+
+Not tested by us on real hardware with this version: the Windows packages, RTX 20 and Volta cards, H100 / H200 and the newest
+data-centre Blackwell cards, and Xelis with two cards in one process.
+
+## v1.10.0 · Tenrai (TRAI) up to 17 % faster at a lowered core clock, Neptune (NPT) up to 54 % faster, SuprRigs link
 
 Tenrai (TRAI) and Neptune (NPT) are faster on NVIDIA, and your rigs can now show up in SuprRigs, our management software for mining rigs.
 
