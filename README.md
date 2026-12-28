@@ -251,6 +251,8 @@ faster on rigs that also mine on the CPU.
 
 Everything else mines at the speed of v1.10.0. On its own, the miner never changes clocks or power limits.
 
+Xelis is a Linux algorithm in this version: the Windows NVIDIA package does not mine Xelis.
+
 Not tested by us on real hardware with this version: the Windows packages, RTX 20 and Volta cards, H100 / H200 and the newest
 data-centre Blackwell cards, and Xelis with two cards in one process.
 
