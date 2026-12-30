@@ -218,7 +218,49 @@ The NEB rows are for the jobs NEB sends from block 30420 on.
 - `--api-port 4068` changes the port of the statistics API.
 - `./suprminer-neptune --help` lists all options.
 
-## New in v1.10.1 · Quantus up to 4 % faster on RTX 30 / RTX 40 / RTX 50, Xelis with more paid shares, Tenrai faster beside a CPU miner
+## New in v1.10.2 · MCA up to 24 % and Quantus up to 5 % faster on Radeon VII / Instinct MI50, PRL FP8 faster on RTX 40 / RTX 50
+
+<!-- discord: amd -->
+MCA and Quantus are faster on Radeon VII class cards, and PRL FP8 is faster on RTX 50 and RTX 40 cards.
+
+- **MCA on Radeon VII class cards:** clearly faster, measured on the Radeon Pro VII and the Instinct MI50. The miner picks
+  the faster path by the class of the card, not by its name, so a Radeon VII gets it as well; a card on which it does not
+  verify keeps mining the way it did.
+
+  Release files of v1.10.1 and v1.10.2 on the same card, our pool, Linux, stock, 0 rejected shares, H/s:
+
+| Card | Setting | v1.10.1 | v1.10.2 | Gain |
+|---|---|---:|---:|---:|
+| Radeon Pro VII | stock, our pool | 3,643 | 4,547 | **+24.8 %** |
+| Instinct MI50 | stock, our pool | 3,665 | 4,566 | **+24.6 %** |
+
+- **Quantus on Radeon VII class cards:** faster, measured on the same two cards and chosen the same way.
+
+  Release files of v1.10.1 and v1.10.2 on the same card, our pool, Linux, stock, 0 rejected shares, MH/s:
+
+| Card | Setting | v1.10.1 | v1.10.2 | Gain |
+|---|---|---:|---:|---:|
+| Radeon Pro VII | stock, our pool | 211.69 | 221.90 | **+4.8 %** |
+| Instinct MI50 | stock, our pool | 205.53 | 215.88 | **+5.0 %** |
+
+- **PRL FP8 on RTX 50 and RTX 40 cards:** faster; the gain differs from card to card.
+
+  Release files of v1.10.1 and v1.10.2 on the same card, Linux, stock, miner-reported TH/s:
+
+| Card | Setting | v1.10.1 | v1.10.2 | Gain |
+|---|---|---:|---:|---:|
+| RTX 5090 | stock, pool run | 376.45 | 386.40 | **+2.6 %** |
+| RTX 4070 Ti SUPER | stock, pool run | 2.25 | 2.80 | **+24.4 %** |
+
+Everything else mines at the speed of v1.10.1: on the other AMD cards we measured (RX 7900 XTX, RX 9070 XT, RX 7600 XT) MCA
+and Quantus are unchanged, and the other algorithms are unchanged. On its own, the miner never changes clocks or power limits.
+
+Xelis is now also in the Windows NVIDIA package; we have not yet run it there on real hardware.
+
+Not tested by us on real hardware with this version: the Windows packages, Vega 56 / 64 cards, two Radeon VII class cards in
+one process, RTX 20 and Volta cards, H100 / H200 and the newest data-centre Blackwell cards.
+
+## v1.10.1 · Quantus up to 4 % faster on RTX 30 / RTX 40 / RTX 50, Xelis with more paid shares, Tenrai faster beside a CPU miner
 
 Quantus is faster on RTX 30, RTX 40 and RTX 50 cards, Xelis brings more of its hashrate home as paid shares, and Tenrai is
 faster on rigs that also mine on the CPU.
